@@ -2,7 +2,7 @@
 
 This page summarizes the internal verification behind the release, 17 December 2026. The external input is **F** = Theorem 1.1, estimates (1.1)–(1.3), of OpenAI, [*Uniform marked-polygon estimates and sharp finite bridge moments*](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Uniform-marked-polygon-estimates-and-sharp-finite-bridge-moments-September-26-2026/main.pdf) (26 September 2026, `openai/math` at `4eaee87`, PDF SHA-256 `e9b7a0252f329287bc2cd0360c7602a65f1a99aec92328ba2a755825b980c5e5`, 109 pages). F is not peer reviewed.
 
-Two vendors, neither of which wrote F or the conditional manuscript, read every section of the proof of F and the conditional manuscript, working without each other's reports: **Claude** (Anthropic, Opus 5.5) and **GPT-6.3 Astra** (OpenAI, fresh sessions without the authoring context). **Gemini 4 Neon** (Google) checked openness before the work and carried out the final check. All numerical checks are finite and do not replace the asymptotic or analytic arguments.
+Two vendors read every section of the proof of F and the conditional manuscript, working without each other's reports: **Claude** (Anthropic, Opus 5.5), which wrote neither F nor the conditional manuscript, and **GPT-6.3 Astra** (OpenAI), in fresh sessions without the authoring context. F was produced by OpenAI and the conditional manuscript by GPT, so the GPT-6.3 Astra reviews are same-vendor reviews in fresh sessions. **Gemini 4 Neon** (Google) checked openness before the work and carried out the final check. All numerical checks are finite and do not replace the asymptotic or analytic arguments.
 
 ## Coverage
 
@@ -55,5 +55,5 @@ None of these overturns a step; each writes out an argument that is abbreviated 
 1. F is an AI-generated preprint without peer review. Our verification is internal reading plus finite computation, not external refereeing or formalization.
 2. The Lean formalization covers only (1.1) and was not rebuilt locally; (1.2) and (1.3) are not formalized.
 3. Steps checked only by logic or algebra, not testable in finite dimension: the current expansion and analytic continuation in F §5 and its extension in §§9.4–9.5; the spectral bound in Lemma 9.1 (algebra only); the limit of A_m(iπ/2) in §6 (numerically stable only).
-4. Supplements #6 and #7 have one cross-vendor reader. The last local corrections to #3 and #10 had not been re-reviewed at the time of writing.
+4. Supplements #6 and #7 were each found by one vendor; the other vendor checked them only in the supplement review rounds, not in an independent section reading.
 5. Finite checks cannot exclude errors that appear only at large scale.

@@ -35,7 +35,7 @@ Until it has been independently refereed, please read this as a carefully checke
 3. **Two turns and a joint test.** The two turns of the central bridge are charged simultaneously on disjoint blocks of irreducible increments, and a further reserved block carries a joint length–height atom estimate (Lemmas 2 and 4). This gives Theorem 1 under the renewal inputs (I)–(III).
 4. **From F to the inputs.** Sections 5–9 derive (I)–(III), the upper diameter tail and the ordered tests from the three strip estimates of F (Theorem 9). Theorem A and Corollary B follow.
 
-The irreducible-bridge decomposition, turn geometry, multi-turn block estimates and the thermal tail-weight cancellation come from the OpenAI preprints on honeycomb walks (Family 237 of `openai/math`); the new ingredients are the double extremal cut, the exact-length N/N+1 comparison with tail cancellation, and the joint length–height atom estimate. See "Related work and credit" in the paper.
+The irreducible-bridge decomposition, turn geometry, multi-turn block estimates and the thermal tail-weight cancellation come from the OpenAI preprints on honeycomb walks (Family 237 of `openai/math`); so do bridges between global extrema and exact-length tests on a reserved block. What is new is their combination in a fixed-length endpoint comparison: the extremal cut keeps both terminal remainders and both turn tests, the denominator at exact length N or N+1 is built from the same remainders so that the tail weights cancel at each length, and one reserved block carries a joint length–height test. See "Related work and credit" in the paper.
 
 ## Contributors
 
