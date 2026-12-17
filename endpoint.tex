@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1.04in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\usepackage{amsmath,amssymb,amsthm,array,microtype,xcolor,hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hypersetup{colorlinks=true,urlcolor=blue,citecolor=teal,linkcolor=teal}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -13,7 +14,6 @@
 \newcommand{\e}{\varepsilon}
 \newcommand{\al}{\alpha}
 \newcommand{\be}{\beta}
-\newcommand{\pending}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\color{red}\small\textbf{Pending.} #1}}\par\medskip}
 \DeclareMathOperator{\diam}{diam}
 \title{Endpoint concentration at every length for honeycomb walks}
 \author{Shuo Zhang (\href{https://orcid.org/0009-0001-3612-7703}{ORCID 0009-0001-3612-7703})\\[2pt]
@@ -23,7 +23,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the uniform $n$-step self-avoiding walk on the honeycomb lattice we prove that, for every $\gamma>0$, the end-to-end distance lies in $[n^{3/4-\gamma},n^{3/4+\gamma}]$ with probability tending to one as $n\to\infty$ through all integers. Consequently $\E_n R_n^p=n^{3p/4+o(1)}$ for every fixed $p>0$; for $p=2$ this is the classical prediction for the mean-square displacement. Previously the lower bound was known only along a set of lengths of natural density one \cite[Theorem 8.2]{renewal}. The proof depends on the three finite strip estimates (1.1)--(1.3) of \cite[Theorem 1.1]{uniform}, an OpenAI preprint that has not been peer reviewed; this is its only external research input. We checked the proof of that theorem internally, section by section; supplementary arguments for steps that are abbreviated there are given in Appendix~B. The conditional form, from these estimates to the endpoint law, is Theorem~\ref{transferred}.
+For the uniform $n$-step self-avoiding walk on the honeycomb lattice we prove that, for every $\gamma>0$, the end-to-end distance lies in $[n^{3/4-\gamma},n^{3/4+\gamma}]$ with probability tending to one as $n\to\infty$ through all integers. Consequently $\E_n R_n^p=n^{3p/4+o(1)}$ for every fixed $p>0$; for $p=2$ this is the classical prediction for the mean-square displacement. Previously the lower bound was known only along a set of lengths of natural density one \cite[Theorem 8.2]{renewal}. The proof depends on the three finite strip estimates (1.1)--(1.3) of \cite[Theorem 1.1]{uniform}, an OpenAI preprint that has not been peer reviewed; this is its only external research input. We checked the proof of that theorem internally, section by section; supplementary arguments for steps that are abbreviated there are given in Appendix~\ref{appA}. The conditional form, from these estimates to the endpoint law, is Theorem~\ref{transferred}.
 
 A bridge joining the global extrema in a lattice normal supplies a macroscopic height. We charge its two turns simultaneously, reserving an independent group of increments for a joint length and height test. Both free tails occur again in an exact-length lower bound, so the unknown tail weights cancel at each length. The argument uses no regularity of unrestricted walk counts, and no density-one conclusion or fixed-length asymptotic as input.
 \end{abstract}
@@ -276,8 +276,8 @@ for large $n$. As $\gamma$ is arbitrary, $\log\E_n[R_n^p]/\log n\to3p/4$.
 The research was directed by the human author, who selected the problem, designed the research process and its acceptance standards, and made the strategic decisions. The mathematics was produced by AI systems, as follows.
 \begin{itemize}
 \item \textbf{GPT (OpenAI)} wrote the full text of the conditional manuscript, that is, Sections 1--9 (Theorem~\ref{main} through Theorem~\ref{transferred}) apart from the abstract, Theorem~\ref{thmA}, Corollary~\ref{corB} and the credit section, together with the computational checks.
-\item \textbf{Claude (Anthropic; Opus 5.5)} led the final verification round, carried out one of the two section-by-section reviews of the proof of \cite[Theorem 1.1]{uniform}, a review of the conditional manuscript and a check that the constructions adapted from \cite{renewal,mass} are self-contained here, wrote the supplementary arguments of Appendix~B, and prepared this release (Theorem~\ref{thmA}, Corollary~\ref{corB} and the credit section).
-\item \textbf{GPT-6.3 Astra (OpenAI)} carried out the other section-by-section review of the proof of \cite[Theorem 1.1]{uniform}, a second review of the conditional manuscript and of the adapted constructions, and the review of Appendix~B.
+\item \textbf{Claude (Anthropic; Opus 5.5)} led the final verification round, carried out one of the two section-by-section reviews of the proof of \cite[Theorem 1.1]{uniform}, a review of the conditional manuscript and a check that the constructions adapted from \cite{renewal,mass} are self-contained here, wrote the supplementary arguments of Appendix~\ref{appA} and the expanded proofs of the chain estimate (Section~\ref{upper}) and of the order of integration in Section~\ref{slow}, and prepared this release (Theorem~\ref{thmA}, Corollary~\ref{corB} and the credit section).
+\item \textbf{GPT-6.3 Astra (OpenAI)} carried out the other section-by-section review of the proof of \cite[Theorem 1.1]{uniform}, a second review of the conditional manuscript and of the adapted constructions, and the reviews of these supplements.
 \item \textbf{Gemini 4 Neon (Google)} checked that the problem was open before the work started, and carried out the final check of the result, including a search for prior work.
 \end{itemize}
 We thank the authors of the OpenAI preprints \cite{renewal,mass,uniform}, whose results and constructions are the basis of the argument.
@@ -299,7 +299,5 @@ B.~Nienhuis, Exact critical point and critical exponents of $O(n)$ models in two
 \noindent All OpenAI sources refer to \texttt{openai/math} at revision\\
 \texttt{4eaee87548250b2682affda7d05d947c05554bae}.
 \appendix
-\setcounter{section}{1}
-\section{\texorpdfstring{Remarks on the proof of \cite[Theorem 1.1]{uniform}}{Remarks on the proof of [uniform, Theorem 1.1]}}\label{appB}
-\pending{This appendix will contain the supplementary arguments for steps of the proof of \cite[Theorem 1.1]{uniform} that are abbreviated there, and notes on four places where the extracted text differs from the typeset original. To be transcribed from the final version (v2) of the internal supplement.}
+\input{appA}
 \end{document}

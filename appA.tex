@@ -1,0 +1,270 @@
+\section{\texorpdfstring{Remarks on the proof of \cite[Theorem 1.1]{uniform}}{Remarks on the proof of [uniform, Theorem 1.1]}}\label{appA}
+
+Throughout this appendix F denotes the preprint \cite{uniform}. Section, equation, proposition and page numbers refer to its PDF at the revision cited in the references. We record seven places where an argument of F is abbreviated and write out a complete argument. These are supplements to steps that F states briefly, not corrections of F: in our internal reading we found no error that would invalidate any part of the proof of \cite[Theorem 1.1]{uniform}. Item A.4 is an alternative to one step rather than a completion. Notation is local to this appendix: as in F~Sections~7--8, $\beta=3/8$ is the phase exponent, $\kappa=(2\cos(\pi/8))^{-1}$, $d_0=\sqrt3/2$, $L=\pi/8$, $b=3L$, and $c=\cos(3\pi/8)>0$. Each item ends with the provenance of the supplement. All items were written up by Claude Opus 5.5 and reviewed by GPT-6.3 Astra in a session without the authoring context.
+
+\subsection{The essential-loop phase in (8.4)}\label{A1}
+\paragraph{Place.} F Section~8.1, the lemma giving a primitive of the boundary flux (p.~66): the second computation, the row ``essential'' of the phase table, and the bound for $|E|$ in (8.4).
+
+\paragraph{What is abbreviated.} F gives the phase difference $\pm i\sqrt2$ of the two orientations of an essential polygon, notes that an essential polygon has integrated crossing of modulus at most one, and concludes $|E|\le\sqrt2\sum_L\kappa^{|L|}H_D(L)\sum_aP(a,L)$. Here $P(a,L)$ is the real part of the signed mass of \emph{all} first-hit stems for the pair $(a,L)$, and a single stem can have negative real part. To use $P(a,L)\ge0$ from (8.1) one must know that the sign $\pm$ in the table is the same for all stems of a given $(a,L)$, so that the stems can be summed first. Bounding stem by stem in absolute value does not give $P(a,L)$.
+
+This step cannot be skipped: on the cylinder with $N=h=7$, entering from the port below $U_{0,0}$ in direction $n_0$, the stem $10101010121232345$ (17 centers, digit $j$ = exit direction $n_j$) followed by the essential polygon $0543434321212121210101010101212123232343454501$ (46 centers, distinct, closing with horizontal displacement $+7$) has stem turning $-5\pi/3$, real phase $\cos(-5\pi/8)<0$ and positive compatible partition function, so its term is negative. This witness was checked exactly.
+
+\paragraph{Argument.} \emph{Setting.} Let $D$ be the finite cylinder of period $N$ between two flat caps. An essential simple polygon $L$ separates $D$ into the component $D_\downarrow$ containing the lower cap and $D_\uparrow$ containing the upper cap. Orient $L^+$ with $D_\uparrow$ on its left (turning counterclockwise positive) and let $L^-$ be the reverse. For a source port $a$ on a cap let $\sigma(a)=-1$ if $a$ is on the lower cap and $+1$ if on the upper cap. Write $c(L)=\operatorname{cr}_\Gamma(L^+)$, so $\operatorname{cr}_\Gamma(L^-)=-c(L)$.
+
+\emph{Step 1: stems arrive from one side.} Let $\eta$ be a stem from $a$ first hitting $L$, stopped at the incoming midpoint before its first center $v$ on $L$. It contains no center of $L$. Two lattice paths on the embedded cylinder meet only at common centers, so $\eta$ with its initial half-bond is a connected set disjoint from $L$, lying in the component of $a$. At $v$ the polygon uses two of the three bonds; the remaining bond $f_v$ lies on one side of $L$, and since it is the final half-bond of $\eta$ it lies on the side of $a$. The empty stem is the same, the incoming half-bond coming from the cap side of $a$.
+
+\emph{Step 2: the added turning depends only on $\sigma(a)$.} Let $\theta(v)\in\{\pm\pi/3\}$ be the turning of $L^+$ at $v$. The three bonds at a vertex meet at $120^\circ$, and the directions entering $v$ along $L^+$ and along $f_v$ are symmetric about the exit direction of $L^+$, so turning from $f_v$ into $L^+$ is $-\theta(v)$. Moreover $f_v$ is on the right of $L^+$ exactly when $L^+$ turns left at $v$, that is $\theta(v)=\pi/3$. As $D_\uparrow$ is on the left, $a$ is on the lower cap if and only if $f_v$ is on the right. Hence for \emph{every} stem from $a$ and every hitting point,
+\[
+ \theta(v)=-\sigma(a)\,\pi/3 .
+\]
+A blocked return consists of the stem followed by one turn around $L^\pm$ from $v$, stopped at the midpoint before returning to $v$. After the stem, its turning is $-\theta$ at $v$ plus the turning of $L^+$ at its other vertices; since an essential simple polygon on the flat cylinder has total turning zero, the latter is $-\theta$. So $L^+$ adds $-2\theta$, and $L^-$, turning $-\theta$ at $v$, adds $+2\theta$.
+
+\emph{Step 3: the paired phase coefficient.} In the bookkeeping of F's second computation the final bond of the prefix of a blocked return is a bond of the polygon: the revisited center $v$ is a past center, so the prefix has already passed $v$, and the final bond runs over all $|L|$ oriented bonds of the polygon. So a return carries crossing weight $\operatorname{cr}_\Gamma(L^\pm)=\pm c(L)$ and no crossing from stem bonds. Write $w(\eta)=\kappa^{|\eta|}e^{i\beta W(\eta)}Q_{D\setminus(\eta\cup L)}/Q_{D\setminus L}$, so that by the definition of $P(a,L)$ in F~Section~8.1 (p.~64) $P(a,L)=\Re\sum_\eta w(\eta)$. The essential partition function avoiding stem and polygon, divided by $Q_D$, equals $H_D(L)\,Q_{D\setminus(\eta\cup L)}/Q_{D\setminus L}$. A return with stem $\eta$ and oriented polygon $L^\pm$ therefore has complex weight $\pm c(L)\kappa^{|L|}H_D(L)\,w(\eta)\,e^{i\beta(\text{added turning})}$. Pairing the two orientations gives
+\[
+ c(L)\big(e^{-2i\beta\theta}-e^{2i\beta\theta}\big)=-2i\,c(L)\sin(2\beta\theta)
+ =-2i\,c(L)\sin(-\sigma(a)\pi/4)=i\sqrt2\,\sigma(a)\,c(L),
+\]
+the \emph{same constant} for all stems of $(a,L)$.
+
+\emph{Step 4: sum over stems first.} Since $\sigma(a),c(L)$ are real and $\Im(ixz)=x\Re z$ for real $x$,
+\[
+ E=\Im\sum_{L\ \mathrm{ess}}\kappa^{|L|}H_D(L)\sum_a i\sqrt2\,\sigma(a)c(L)\sum_\eta w(\eta)
+ =\sqrt2\sum_{L\ \mathrm{ess}}\kappa^{|L|}H_D(L)\,c(L)\sum_a\sigma(a)P(a,L).
+ \tag{A.1}
+\]
+
+\emph{Step 5: $|c(L)|\le1$.} The dual chain $\Gamma$ runs from a cap lattice point $y_0$ to the interior point $y$. Triangular lattice points are faces of the honeycomb and never lie on $L$. Each crossing of $L^+$ by $\Gamma$ switches sides, and crossing sign $+1$ corresponds to passing from the right ($D_\downarrow$) to the left ($D_\uparrow$). Hence $c(L)=\mathbf 1[y\in D_\uparrow]-\mathbf 1[y_0\in D_\uparrow]\in\{-1,0,1\}$.
+
+\emph{Step 6.} By (8.1), $P(a,L)\ge0$, and (A.1) gives $|E|\le\sqrt2\sum_{L\ \mathrm{ess}}\kappa^{|L|}H_D(L)\sum_aP(a,L)$, which is (8.4). The rest is as in F: combined with (8.3) one has $2A+(Y/Q_D-1)/\sqrt2=-I-E$ with nonnegative second term on the left, giving (8.2). Contractible polygons need no such step: the source is always outside, with counterclockwise orientation $\theta=\pi/3$, added turning $2\pi-2\theta=4\pi/3$, and phase coefficient always $2i$. Note that (A.1) is an exact identity, stronger than (8.4).
+
+\paragraph{Provenance.} Found by GPT-6.3 Astra, with the witness and the repair; independently found by Claude Opus 5.5, with the same repair (stems from one source arrive from one side). The decomposition (A.1) was checked exactly on six cylinders (residual $\le6\times10^{-16}$), and (8.4) with cap signs on 11 finite domains and 2,898 source--polygon pairs.
+
+\subsection{Explicit parameters in (8.8)}\label{A2}
+\paragraph{Place.} F Section~8.1, paragraph ``Contractible polygons at a good height'' through (8.8) (p.~68).
+
+\paragraph{What is abbreviated.} F writes ``for sufficiently small $\delta$'' and ``every good sufficiently large height'' at three points: the positions of the two variable cap windows (distance from the polygon to the lower cap and clearance above); why the long arch fits in the small cylinder and why the disk it bounds with the base contains the lowest point but not the highest; and the count of $\asymp N^2$ endpoint pairs with separations in $N/2\pm\epsilon N$, where Proposition 7.3 retains only a fraction of separations.
+
+\paragraph{Argument.} \emph{Order of constants.} Fix successively: (1) the small parameter $\epsilon$ of Proposition 7.3, giving a set $\mathcal D_N\subset[N/2-\epsilon N,N/2+\epsilon N]\cap\mathbb Z$ containing at least three quarters of the $2\epsilon N+O(1)$ integers of that window (F pp.~57--58); $\mathcal D_N$ depends only on the separation $D$, since with the leading pieces fixed, changing $D$ translates the right endpoint; (2) $\delta_h$, then the half-width of the $s_2/N$ window and $\delta_1\le1/40$, small in this order, as in Proposition 7.3 (p.~56); (3) the deep-exit constant $\eta$ and the tube radius (a fixed multiple of $N$, small compared with $\eta N$); (4) $\delta\le1$ with $\delta<\eta/12$ and $6\delta N$ smaller than both the relative height of the deep exit minus the tube error and the height margin of the last triangle; (5) $C_{\rm arch}$ with constrained arches of height $\le C_{\rm arch}N$ and horizontal span $<N$; (6) $C_*$ with $C_*/4>C_{\rm arch}+1$ and $C_*\ge50$, considering only good heights $H\ge C_*N$ and putting smaller ones among finitely many initial exceptions, so $H\ge50N\ge12\delta N$; (7) $0<u<c_0$, where $c_0$ is the deletion-ratio exponent of the barrier of Section~7.2.
+
+Proposition 7.3 holds for $N\ge N_0$, and we argue for such $N$. For the finitely many $N<N_0$, the polygons in question surround $y$, so they cross its horizontal line and have vertical span in $[H/4,H/2]$; by the proposition on cylinder barriers and height tails (F~Section~7.2, p.~61) their total mass is $\le\mathrm{poly}(N,H)e^{-cH/N}$, and for finitely many $N$ the polynomial factor is absorbed by lowering the rate, so (8.8) holds for these $N$ too.
+
+\emph{Bins and variable caps.} Put the lowest ordinate of the polygon in bins $[b,b+\delta N)$, $O_\delta(1+H/N)$ of them. The enveloping large slab has lower cap at about $b-6\delta N$ (rounded to a row) and height exactly $H$. The small cylinder has lower cap on a row boundary in $[b-3\delta N,b-2\delta N]$ and upper cap on a row boundary in $[b+2H/3,b+2H/3+\delta N]$, each with $\asymp_\delta N$ choices; write $\omega$ for a choice of both and average uniformly over $\omega$. Then: the lowest point of a polygon in the bin is $[2\delta N,4\delta N]\subset[\delta N,5\delta N]$ above the lower cap, as in F; its highest point is $<b+\delta N+H/2<b+2H/3$ because $H/6>\delta N$; the upper cap of the small cylinder is at most $b+2H/3+\delta N\le b-6\delta N+H$ because $H/3\ge7\delta N$, so the small cylinder lies in the large slab; and the mark $y$, being surrounded, satisfies $b\le y<b+\delta N+H/2$, so it is at least $2\delta N$ above the lower cap and at least $(b+2H/3)-(b+\delta N+H/2)=H/6-\delta N\ge H/12$ below the upper cap. So $y$ is at distance at least $\delta N$ from both caps.
+
+\emph{Right side, on average only.} For each $\omega$, (8.2) gives left$_\omega\le$ right$_\omega$. We bound the average of the right sides; the lower bound for the left side below holds for every $\omega$. The bound $O_\delta(N^{3/4})$ for the right side holds only on average.
+\begin{itemize}
+\item \emph{Current term.} As $y$ is at distance $\ge\delta N$ from both caps, the cap-source bounds on a cylinder (F~Section~8.1, p.~67) give $|I_\omega|\le C_\delta N^{3/4}$ for every $\omega$.
+\item \emph{Essential term: enlarging the deletion ratio.} By monotonicity of deletion ratios (F p.~64), the ratio in the small cylinder is at most $H_{\rm slab}(L)$. Essential polygons of the slab not contained in $D_\omega$ contribute zero for that $\omega$.
+\item \emph{Essential term: sources of one polygon.} Fix an essential polygon $L$ of the slab. By (8.6), each source $a$ on the lower cap has $P_\omega(a,L)\le C(1+\min(N,j_\omega))^{-1/4}$, $j_\omega=\operatorname{dist}(L,\text{lower cap}_\omega)$. The lower cap runs over $\asymp\delta N$ rows, giving distinct $j_\omega$ (each value at most boundedly often), so
+\[
+ \operatorname{avg}_\omega P_\omega(a,L)\le\frac{C}{\delta N}\sum_{0\le j\le CN}(1+\min(N,j))^{-1/4}\le C_\delta N^{-1/4},
+\]
+including the far case through the cut-off value $N^{-1/4}$. With $N$ sources on the lower cap, and the same average over the upper window for upper sources, $\operatorname{avg}_\omega\sum_aP_\omega(a,L)\le C_\delta N^{3/4}$ for each $L$.
+\item \emph{Essential term, total.} By the good-height condition (8.7), invariant under the admissible cap translations,
+\[
+ \operatorname{avg}_\omega\sum_{L\ \mathrm{ess}}\kappa^{|L|}H_{D_\omega}(L)\sum_aP_\omega(a,L)\le C_\delta N^{3/4}\sum_{L\ \mathrm{ess}}\kappa^{|L|}H_{\rm slab}(L)\le C_\delta N^{3/4}e^{uH/N}.
+\]
+\end{itemize}
+So the average right side of (8.2) is at most $C_\delta N^{3/4}(1+e^{uH/N})$.
+
+\emph{Left side: good endpoint pairs.} For each polygon $L$ of the bin fix a specified lift of one lowest point $m_L$, with abscissa $x_*$, and take $|p-(x_*-N/4)|\le\epsilon N$, $D\in\mathcal D_N$, $q=p+D$. Then $|q-(x_*+N/4)|\le2\epsilon N$. There are at least $2\epsilon N-O(1)$ choices of $p$ and $\frac34(2\epsilon N-O(1))$ of $D$, so at least $\frac34(2\epsilon N-O(1))^2\gtrsim_\epsilon N^2$ ordered pairs. Since $\mathcal D_N$ does not depend on $p$, no equidistribution of good separations in subwindows is needed.
+
+\emph{Left side: the arch meets the polygon.} For each such pair take the constrained upper arch $\gamma$ of Proposition 7.3 from $p$ to $q$ on the lower cap of the small cylinder. Its part below height $6\delta N$ lies within horizontal distance $N/10$ of $p$ and $q$: the initial triangle has lateral offset at most $2\delta_1N/d_0<N/10$; the inclined tube after the deep exit is above $6\delta N$ by item (4); later pieces are higher by the margin of the last triangle. The arch is simple with horizontal span $<N$, so in the lifted plane it bounds with the base $[p,q]$ a Jordan disk $\Omega$. As $|x_*-p|,|x_*-q|\ge N/4-2\epsilon N>N/10$, the vertical segment from $(x_*,0)$ to $m_L$ (height $<4\delta N<6\delta N$) misses the arch, so $m_L\in\Omega$. The highest point of $L$ has height $\ge H/4\ge C_*N/4>C_{\rm arch}N+\delta N$, so it is outside $\Omega$. Both statements concern the same specified lift of $L$, which is connected and misses the lower cap (the base), so it meets the arch; lattice paths meet only at centers, so they share a center in the lifted plane and hence on the cylinder. The arch height is $\le C_{\rm arch}N<2H/3-3\delta N$, so the arch is a complete same-cap arch of the small cylinder.
+
+\emph{Left side: mass lower bound, for every $\omega$.} A same-cap arch has turning $\pm\pi$, phase $\cos(\beta\pi)=c>0$ and deletion ratio $\ge1$, so by (8.1) $\sum_aP(a,L)\ge c\sum_{(p,q)}\mu_{p,q}\{Y>0\}\gtrsim_\epsilon N^2N^{-5/4}=c_\delta N^{3/4}$. The polygon $L$ has vertical span $\ge H/4$, so it crosses $\gtrsim H/N$ disjoint sublayers of height $CN$ in the small cylinder and meets every essential polygon in each; by (7.4) and Proposition 7.3, $H_{D'}(L)\ge c\,e^{c_0H/N}$. Both lower bounds hold for every $\omega$ and so after averaging.
+
+\emph{Conclusion.} For each bin, $\sum_{L\in\text{bin}}\kappa^{|L|}\le C_\delta e^{-c_0H/N}(1+e^{uH/N})\le C_\delta e^{-(c_0-u)H/N}$. Summing over the $O_\delta(1+H/N)$ bins and absorbing polynomial factors in the rate gives (8.8). The parameters use only the unconditional barrier of Section~7.2, so (8.8) is not used circularly.
+
+\paragraph{Provenance.} Found by GPT-6.3 Astra, with the windows and the choice of endpoint pairs; independently confirmed by Claude Opus 5.5, which judged the argument complete and wrote out the same three constants ($\delta<\eta/12$; $H/4$ larger than arch height plus $5\delta N$; translation invariance of the retained separations giving $\asymp(\epsilon N)^2$ pairs). The quantitative details above were revised after a second review by GPT-6.3 Astra.
+
+\subsection{Phase inheritance of the fused particle in (9.6)}\label{A3}
+\paragraph{Place.} F Section~9.4, pp.~86--87, ending with the sentence that fusion restricts to sums of constituents (self-residue having only a local extra phase), with the same compensation for exterior pair branch changes, which proves (9.6).
+
+\paragraph{What is abbreviated.} For the elementary species F shows that the second difference modulo 2 of the total sign exponent is $\widetilde W$, cancelling the unordered pair signs of (9.5) and leaving single-particle phases. For the fused particle $F$, formed by residues $D$ and $I'_-$ at one place, there is one sentence. One needs: (1) the cancellation of unordered pair signs after fusion; (2) the bookkeeping of the internal pair as the two constituents merge, and position independence of the change in the median-height term; (3) compensation of branch changes of exterior pairs; (4) independence of $u$ and $M_A,M_B$.
+
+\paragraph{Argument.} \emph{Notation.} Let $n\in\mathbb Z_{\ge0}^{\mathcal S}$ count elementary species (with colour). The total sign exponent of F~Section~9.4 (p.~86) is
+\[
+ \mathcal E(n)=\sum_{\text{left--left pairs}}W_{ab}+\sum_gk_gP_g+\sum_g\binom{k_g}2+\sum_{g,t}\binom{n_{gt}}2+\sum_g\Big\lfloor\frac{1-k_g-n_{I,g}}2\Big\rfloor,
+\]
+with $k_g=M_g+u-\sum_i\ell_{gi}n_i$, $P_g=(W_{R,L'}n_{L'})_g$ and $n_{I,g}=\sum_tn_{gt}$. Write $t_a=\Re s_a$ for the real coordinate of a particle; the median heights $H_m$ are defined in the real coordinates (p.~86).
+
+\emph{Lemma 1.} For every integer $h$, $\lfloor(1-h)/2\rfloor\equiv\binom h2\pmod2$. Indeed, with $h=4q+r$, $r\in\{0,1,2,3\}$, the left side is $\equiv\lfloor(1-r)/2\rfloor=0,0,-1,-1$ and $\binom{4q+r}2=8q^2+2q(2r-1)+\binom r2\equiv\binom r2=0,0,1,1$. This is the congruence used by F on p.~86.
+
+\emph{Lemma 2 (polarization).} By Lemma 1, $\mathcal E$ is modulo 2 an integer-valued quadratic polynomial in $n$ (each term is a binomial coefficient of an affine function or a product of two affine functions). Its third differences vanish and the Newton expansion is exact:
+\[
+ \mathcal E(n)\equiv\mathcal E(0)+\sum_in_i\lambda_i+\sum_{i<j}n_in_jB_{ij}+\sum_i\binom{n_i}2B_{ii}\pmod2,
+\]
+with $\lambda_i=\Delta_i\mathcal E(0)$ and constant $B_{ij}=\Delta_i\Delta_j\mathcal E$. (Repeated species use $\binom{n_i}2$; we never divide by 2 modulo 2.) Counting unordered pairs of particles, $n_in_j$ between species $i\neq j$ and $\binom{n_i}2$ within species $i$,
+\[
+ (-1)^{\mathcal E(n)}=(-1)^{\mathcal E(0)}\prod_{\text{particles }a}(-1)^{\lambda_{i(a)}}\prod_{\text{unordered pairs }\{a,b\}}(-1)^{B_{i(a)i(b)}}.
+\]
+F proves $B\equiv\widetilde W_0\pmod2$ for elementary species, where $\widetilde W_0$ is the shifted winding matrix \emph{before subsequent branch corrections} (p.~86). Diagonal second differences are $\equiv0$, consistent with antisymmetry.
+
+\emph{Step 0: two matrices.} The unadjusted matrix $\widetilde W_0$ is bilinear in counts. The final matrix is $\widetilde W=\widetilde W_0+\Delta$, with $\Delta$ an antisymmetric integer matrix collecting all branch adjustments made in moving contours; an adjustment of order $\nu$ changes the ordered coefficient by $\nu$ (F~Section~5.3, p.~40). The $\widetilde W$ in (9.5) is the final matrix. F's argument has two halves: polarization of the count signs cancels the $\widetilde W_0$ part, and the constant sign $(-1)^\nu$ of each branch adjustment cancels the $\Delta$ part. We treat the two halves for $F$ in Steps 2 and 4, without claiming a pull-back identity for the final matrix.
+
+\emph{Step 1: linear embedding and additivity.} For each colour $g$ treat $F_g$ as a new species, with counts $n'=(n,n_F)$, and let $A$ be the linear map with $Ae_{F_g}=e_{D_g}+e_{I'_-,g}$ and fixing the other basis vectors. In the original bookkeeping an $F$ counts as one $D$ and one $I'_-$ of the same colour, so $\mathcal E'=\mathcal E\circ A$, and since the unadjusted matrix is bilinear, $\widetilde W'_0=A^{\top}\widetilde W_0A$. Windings add: $W_4=W_1+W_3$ with $W_1=W_3=1$, $W_4=2$. For the $c$ row, F~Section~5.3 (p.~39) gives $A_4=A_1+A_3$ and $\delta=(6,1,5,-3,-1)/12$, so $2\delta_4=\delta_1+\delta_3$ and $\delta_4W_4=\delta_1W_1+\delta_3W_3$. Expanding (5.8) to constant order, in the common colour channel (p.~86)
+\[
+ c_i=\frac{\ell_{Section~igma i}}2+\frac{\pi L}{h_*}\Big[-\partial_xA_i(e^x)\big|_{x=0}+\delta_iW_i\Big],
+\]
+and all three terms are additive over constituents, so $c_F=c_D+c_{I'_-}$.
+
+\emph{Step 2: polarization of the count signs for $F$.} The second difference of $\mathcal E'$ is $B'=A^{\top}BA\equiv A^{\top}\widetilde W_0A=\widetilde W'_0\pmod2$; explicitly $B'_{F,b}=B_{D,b}+B_{I'_-,b}$ and $B'_{F,F}=B_{DD}+B_{I'_-I'_-}+2B_{D,I'_-}\equiv0\equiv(\widetilde W'_0)_{FF}$. By Lemma 2 for $\mathcal E'$, $(-1)^{\mathcal E'}$ times $(-1)^{(\widetilde W'_0)_{ab}}$ over all unordered pairs of the fused gas leaves only single-particle constants, $\lambda'_i=\lambda_i$ and
+\[
+ \lambda'_F=\Delta_F\mathcal E'(0)=\mathcal E(e_D+e_{I'_-})-\mathcal E(0)\equiv\lambda_D+\lambda_{I'_-}+B_{D,I'_-}\pmod2 .
+\]
+The internal $D$--$I'_-$ pair of an $F$ is not a pair of the fused gas; its count sign $B_{D,I'_-}$ is in $\lambda'_F$. This concerns count signs only; the local analytic phase of the self-residue is treated in Step 3.
+
+\emph{Step 3: one-sided prescription for the internal residue.} F prescribes taking one-sided branches first at an actual simple pole undergoing fusion (unit constant phases), and for internal simple poles the limit $d\to0^+$ with extraction of the pole by its regular part (F~Section~4.4, p.~33). Accordingly, for every internal simple pole of one colour fix the relative coordinate and one-sided normalization
+\[
+ d:=t_D-t_{I'_-}\to0^+ .
+\]
+The other side changes the constants below to other fixed constants; the two regular constants differ by at most a fixed imaginary phase (F p.~41). This choice is a convention fixing a species constant; it does \emph{not} use contour offsets to order real coordinates. (The offsets $\delta_i$ are imaginary contour offsets, and F orders particles by real contours, p.~86.)
+
+\emph{Exterior particles do not intervene.} Fix the real coordinates of the other particles, none equal to $t_F$ (a null set in the integral; contact values, if needed, use F's normalization), and take $d$ so small that no exterior particle lies in $(t_{I'_-},t_D)$. The two constituents are adjacent in the real order and the $H_m$ values of exterior particles do not change as they merge.
+
+\emph{Median identity.} By neutrality $\sum_dW_d=0$ and $H(t)=j+\sum_{t_d>t}W_d$, for particles with distinct real coordinates
+\[
+ \tfrac12\sum_{a\ne b}(W_ac_b-c_aW_b)\operatorname{sgn}(t_a-t_b)=2\sum_bc_b\big(H_m(t_b)-j\big).
+\]
+Collecting the coefficient of $c_b$ on the left gives $\sum_{t_a>t_b}W_a-\sum_{t_a<t_b}W_a$; rewrite the second sum by neutrality and use $H_m(t_b)=j+\sum_{t_d>t_b}W_d+W_b/2$.
+
+\emph{Merging difference.} With $t_D>t_{I'_-}$, $W_I:=W_{I'_-}$, $c_I:=c_{I'_-}$ and $H_+$ the value to the right of both constituents,
+\[
+ H_m(t_D)=H_++\tfrac{W_D}2,\quad H_m(t_{I'_-})=H_++W_D+\tfrac{W_I}2,\quad H_m(t_F)=H_++\tfrac{W_D+W_I}2,
+\]
+so
+\[
+ c_DH_m(t_D)+c_IH_m(t_{I'_-})-c_FH_m(t_F)=-\tfrac12(c_DW_I-c_IW_D),
+\]
+a species constant independent of positions, of the height $j$ and of the other particles. Its sign is fixed by the prescription (it changes sign for the other side), not by contour offsets.
+
+\emph{Ordered kernels with exterior particles.} An exterior particle $b$ is not between the constituents, so both have the same order relative to $b$, and the ordered kernel term of $F$ with $b$ is the sum of those of the constituents.
+
+\emph{Local phase of the self-residue.} The ordered kernel of the internal pair at $d\to0^+$, with its pole, is what the residue extracts. By F p.~41 the same-colour regular diagonal of $F$ is the sum of the two old regular diagonals plus twice the regular part of the pole; taking the residue in the relative coordinate with measure $dd/(2\pi)$ realizes the prescription up to a fixed unit phase, and these phase choices do not depend on $T$ or $K_{\rm count}$. This unit phase is absorbed in $\eta_F$.
+
+\emph{An equivalent bookkeeping (not to be combined).} One may instead apply the fused (9.5) directly to final particles with distinct real coordinates, treating $F$ as one particle with row $W_F,c_F$; the median identity then gives $\exp[-2\pi ic_FH_m(t_F)]$ directly. In that case the internal pair is entirely in the regular diagonal and residue constant of F p.~41, and the merging difference above must \emph{not} be added again. The two bookkeepings differ only in how $\eta_F$ is written.
+
+\emph{Step 4: branch changes of exterior pairs.} Let an exterior pair $(a,b)$ undergo a branch adjustment of order $\nu$. By F~Section~5.3 (pp.~40--41) the geometric factor changes from $(1-e^{-ic_*d})^\nu$ to $(1-e^{ic_*d})^\nu$, with ratio $(-e^{-ic_*d})^\nu$ (inverse for the reverse adjustment). The change of the zeroth-order Laurent part (from the coefficient $2\pi\nu/p$ times $e^{-ipd}$) cancels the linear exponential $e^{-i\nu c_*d}$, leaving $(-1)^\nu$. The ordered coefficient changes by $\nu$, that is $\Delta_{ab}$ changes by $\nu$, so the unordered pair sign of (9.5) gains $(-1)^\nu$, and the product is $1$.
+
+For the row of $F$, the final fused matrix is $\widetilde W'=A^{\top}\widetilde W_0A+\Delta'$, and $\Delta'$ has two sources in the $F$ row: (i) exterior branch adjustments of each constituent, added over constituents; (ii) the splitting correction $\mathbf 1_{i=3}-\mathbf 1_{i=1}$ in $F_{i4}=F_{i1}+F_{i3}+\mathbf 1_{i=3}-\mathbf 1_{i=1}$ of (5.7). By F p.~41, in the same-colour positive-frequency constants the constituent sum in $F_{14}$ drops from 1 to 0; for $F_{34}$ the transpose term $F_{43}$ drops from 1 to 0, so $F_{34}$ itself increases from 0 to 1, which is the term $+\mathbf 1_{i=3}$. As an independent check, the positive-frequency end matrix of F~Section~5.3 (p.~40) in the colour basis has same-colour entries $F_{11},F_{13},F_{31},F_{33}=1,0,-1,1$ ($F_{31}$ the average of the two channels), so before adjustment $F_{14}=1$, $F_{34}=0$, $F_{43}=1$, with corrections $-1,+1,-1$; F p.~40 identifies these as the corresponding branch prescription. Both sources are branch adjustments, each carrying the $(-1)^\nu$ matching its entry of $\Delta'$, and they cancel term by term as above.
+
+Altogether, for every unordered pair $\{a,b\}$ of the fused gas the sign of (9.5) is $(-1)^{(A^{\top}\widetilde W_0A)_{ab}+\Delta'_{ab}}$, the polarization of count signs gives $(-1)^{(A^{\top}\widetilde W_0A)_{ab}}$ and the branch compensation gives $(-1)^{\Delta'_{ab}}$; the product is $1$. As a check, $\Delta'$ modulo 2 is as follows.
+\begin{center}\small
+\begin{tabular}{L{0.3\linewidth}L{0.3\linewidth}L{0.14\linewidth}L{0.12\linewidth}}
+Pair & original crossing order (absolute value, before reduction) & splitting correction & $\Delta'$ mod 2\\\hline
+same colour $D,I'_-$ (two particles) & 1 & 0 & 1\\
+same colour $D,F$ & 1 & 1 & 0\\
+same colour $I'_-,F$ & 1 & 1 & 0\\
+same colour $F,F$ & 2 & 0 & 0\\
+other colour, containing $F$ & even: 0 (with $S,I'_+$), 2, or 4 & 0 & 0
+\end{tabular}
+\end{center}
+The first row is the crossing of $D$ and $I'_-$ as two distinct particles of the gas (same-colour order $-1$, F p.~40); if they fuse into one $F$ they are not a pair of the gas and their contribution enters the single-particle constant by Steps 2--3. Splitting corrections act only within a colour. So pairs containing $F$ have $\Delta'\equiv0$ and carry no sign beyond the bilinear one, consistent with the general compensation.
+
+\emph{Step 5: independence of $u$ and $M_A,M_B$.} Under $u\mapsto u+1$ the differences of the two binomial terms add to $n_{I,g}$ (Lemma 1 and $\binom{h+1}2-\binom h2=h$), with remainder $P_g$, so $\mathcal E$ changes by $\sum_g(P_g+n_{I,g})$ modulo 2, which is $\equiv0$ by (5.1) summed over both colours, since $t=\pm1\equiv1\pmod2$. Under $M_g\mapsto M_g+2$ the change is $2P_g+(2k_g+1)+(2(k_g+n_{I,g})+1)\equiv0$. Both computations depend only on the constituent counts $An'$ and so hold for $\mathcal E'$, including the even background $M_A=0$. The merging difference and self-residue phase of Step 3 and the branch phases of Step 4 are fixed species constants, independent of $T$, $K_{\rm count}$ and $(M_A,M_B)$ (F p.~41).
+
+Hence (9.6) holds for gases containing $F$: up to a global unit factor the phase is
+\[
+ \prod_d\eta_{i_d}\exp[-2\pi ic_{i_d}H_m(s_d)],
+\]
+where $\eta_F$ absorbs the count constant $\lambda'_F$, the merging difference $\exp[\pi i(c_DW_I-c_IW_D)]$ (in the first bookkeeping only) and the local unit phase of the self-residue. Branch adjustments contribute nothing.
+
+\paragraph{Provenance.} Found by GPT-6.3 Astra, with the table of corrections (100 ordered polarization terms checked against an independently reduced $\widetilde W\bmod 2$, and 840 sign comparisons); independently derived by Claude Opus 5.5 (second difference equal to $\widetilde W$: 200 parameter sets $\times$ 30 points, no mismatch; independence of $u$: about 40,000 cases; median identity: 1,000 exact cases; merging difference: 500 cases in both orders). Revised after two further reviews by GPT-6.3 Astra, which replaced an ordering argument by the one-sided prescription of Step 3 and separated the unadjusted matrix from the branch corrections.
+
+\subsection{A quantitative lower bound for the normalization}\label{A4}
+\paragraph{Place.} F Section~6, the saturation proof (pp.~49--50), and its upgrade to a bounded factor in Section~8.2 by classwise convergence and exclusion of a zero limit (pp.~69--71).
+
+\paragraph{What is abbreviated.} This is not a gap in F but a shorter alternative route. Section 6 gives $\log P_m(i)=Im^2+\frac5{24}\log m+o(\log m)$, which allows the normalized denominator to tend to zero like $1/\log m$; Section~8.2 obtains convergence through the cross-scale comparison of the discrete phases $\varepsilon_m(\nu)$ and then excludes a zero limit. For (1.2) and the \emph{upper} bound of Theorem 1.3 only $A_m(i\pi/2)\ge c$ and $A_m(0)\le C$ are needed. The former follows from a quantitative version of the Jensen trace estimate of Section~6, without any cross-scale comparison. The lower bound of Theorem 1.3, needed for (1.3), still uses the argument of Section~8.2 to obtain $A_m(0)\ge c$.
+
+\paragraph{Inputs, all proved in F.} (i) (Section~6, p.~49) $P_0=e^{Im^2}$ and $P_m(i)/P_0=\det[\Pi_mR\Pi_m|_{\operatorname{ran}\Pi_m}]^2$, where $R(p)=(1+t)(1-t^3)/(1-t^4)$, $t=e^{-2L|p|}$, and $\Pi_m$ projects onto even polynomials of degree $\le2m-2$ for the density $\propto p/\sinh(bp)$. (ii) (Section~6, p.~50) With $x=bp/\pi$ and $w(x)=x/\sinh(\pi x)$, the orthogonal polynomials $A_n$ are the Taylor coefficients of $F(t,x)=(1+it)^{-1-ix}(1-it)^{-1+ix}=e^{2x\arctan t}/(1+t^2)$, with $\|A_n\|_w^2=(n+1)/2$, real, of the parity of $n$. (iii) (Section~8.2, first half of the proof of the classwise convergence proposition, p.~70, not the cross-scale comparison after it) For fixed large $g$, $|F_m(\theta,0)|\le C$ on the nome circle uniformly in $m$, so by (8.11) $A_m(0)\le C$, that is $P_m(1)\le Ce^{Im^2}m^{3/8}$. This uses that the first residue of (5.13) is cancelled by an analytic multiplier with central value one, the second residue gives $m^2e^{-a_0T'}=e^{-a_0g}=O(1)$, the determinant in (5.14) summed over all modes gives $\pi T/(16L)+O(1)$, and localization costs $\exp O(g)$; none of this uses the classwise phase comparison.
+
+\paragraph{Argument.} \emph{Step 0.} $R(p)=1+t/(1+t^2)=1+1/(2\cosh(2Lp))\in(1,3/2]$. Put $\psi(x)=\log R(\pi x/b)=\log(1+1/(2\cosh(2\pi x/3)))$, positive and smooth with $\psi(x)\le Ce^{-2\pi|x|/3}$ and $\psi'/\psi$, $(\psi'/\psi)'$ bounded. From $\int_0^\infty\log(1-e^{-ap})dp=-\pi^2/(6a)$ and $\int_0^\infty\log(1+e^{-ap})dp=\pi^2/(12a)$,
+\[
+ \frac1\pi\int_{\mathbb R}\psi\,dx=\frac{2b}{\pi^2}\int_0^\infty\log R(p)\,dp
+ =\frac{2b}{\pi^2}\cdot\frac{\pi^2}{L}\Big(\frac1{24}-\frac1{36}+\frac1{48}\Big)=\frac5{24}.
+ \tag{A.2}
+\]
+
+\emph{Step 1: Jensen.} Let $T=\Pi_mR\Pi_m$ on $\operatorname{ran}\Pi_m$, with orthonormal eigenbasis $v_k$ and eigenvalues $\mu_k=\int R|v_k|^2w\,dx$. Since $|v_k|^2w\,dx$ is a probability measure and $\log$ is concave, $\log\mu_k\ge\int\log R\,|v_k|^2w\,dx$. Summing over $k$ and multiplying by 2 ($P_m(i)/P_0$ is a squared determinant),
+\[
+ \log\frac{P_m(i)}{P_0}\ge J_m:=2\operatorname{Tr}(\Pi_m\psi\Pi_m)=\sum_{n=0}^{m-1}\frac4{2n+1}\int_{\mathbb R}w\psi A_{2n}^2\,dx .
+\]
+We show $J_m=\frac5{24}\log m+O(1)$.
+
+\emph{Step 2: separating the singularities.} With $u=1+it$, $v=1-it$ and principal branches, let $E(t,x)=F(t,x)-2^{-1+ix}u^{-1-ix}-2^{-1-ix}v^{-1+ix}$. For $|t|<1$, $\Re(u/v)>0$ and $\arg u,\arg v\in(-\pi/2,\pi/2)$, so $|\arg u-\arg v|<\pi/2$. If $|u|,|v|\ge\frac12$, the three terms are at most $4e^{\pi|x|/2}$, $e^{\pi|x|/2}$, $e^{\pi|x|/2}$. If $|u|<\frac12$ (so $|v|>\frac32$), combine the first two terms as $u^{-1-ix}(v^{-1+ix}-2^{-1+ix})$; integrating along $z=2-su$, $0\le s\le1$, gives $v^{-1+ix}-2^{-1+ix}=-u\int_0^1(-1+ix)z^{-2+ix}ds$ with $|z|\ge3/2$ and $\arg z$ between $0$ and $\arg v$, so $|\arg u-\arg z|<\pi/2$; the factor $|u|$ cancels the pole and the term is at most $\frac49|1+ix|e^{\pi|x|/2}$. The case $|v|<\frac12$ is symmetric, and both cannot occur since $u+v=2$. Hence $\sup_{|t|<1}|E(t,x)|\le C(1+|x|)e^{\pi|x|/2}$. As $E(\cdot,x)$ is analytic in the unit disk, Parseval on circles of radius $r\to1$ gives, for $E=\sum_ke_k(x)t^k$,
+\[
+ \sum_k|e_k(x)|^2\le C(1+x^2)e^{\pi|x|}.
+\]
+The $t^k$ coefficient of $(1+it)^{-1-ix}$ is $(-i)^kc_k$ and that of $(1-it)^{-1+ix}$ is $i^k\bar c_k$, where $c_k(x)=\prod_{j=1}^k(1+ix/j)$. Hence $A_{2n}=M_n+e_{2n}$ with $M_n:=(-1)^n\Re(2^{ix}c_{2n})$. From $\prod_{k\ge1}(1+x^2/k^2)=\sinh(\pi x)/(\pi x)$ one gets $w|c_N|^2\le1/\pi$ and $0\le\frac1\pi-w|c_N|^2\le\frac1\pi\sum_{k>N}x^2/k^2\le x^2/(\pi N)$.
+
+\emph{Step 3: removing the remainder.} Write $A_{2n}^2=M_n^2+2M_ne_{2n}+e_{2n}^2$ in $J_m$. Then
+\[
+ \sum_n\frac4{2n+1}\int w\psi e_{2n}^2\le4\int w\psi\sum_k|e_k|^2\le C\int(1+|x|)^3e^{-2\pi|x|/3}dx=O(1),
+\]
+and with $|M_n|\le|c_{2n}|\le(\pi w)^{-1/2}$ and Cauchy--Schwarz,
+\[
+ \Big|\sum_n\frac8{2n+1}\int w\psi M_ne_{2n}\Big|\le C\int\psi\,w^{1/2}\Big(\sum_k|e_k|^2\Big)^{1/2}dx\le C\int(1+|x|)^{3/2}e^{-2\pi|x|/3}dx=O(1).
+\]
+The term $n=0$ ($A_0=1$) is a constant.
+
+\emph{Step 4: the nonoscillatory part.} With $z=2^{ix}c_{2n}$, $M_n=(-1)^n\Re z$ and $M_n^2=\frac12(|z|^2+\Re[z^2])$ (the real part of $z^2$, not $(\Re z)^2$). For $n\ge1$,
+\[
+ \sum_{1\le n<m}\frac2{2n+1}\int w\psi|c_{2n}|^2dx=\sum_{1\le n<m}\frac2{2n+1}\Big[\frac1\pi\int\psi-O\Big(\frac1n\int\psi x^2\Big)\Big]=\frac{\log m}{\pi}\int\psi\,dx+O(1),
+\]
+using $\sum_{1\le n<m}\frac2{2n+1}=\log m+O(1)$.
+
+\emph{Step 5: the oscillatory part (integrate first, then sum).} Let $H_N=\sum_{k\le N}1/k$ and $b_N(x)=2^{ix}c_N(x)e^{-ixH_N}$, so $(2^{ix}c_N)^2=b_N^2e^{2ixH_N}$. Then
+\[
+ \frac{b_N'}{b_N}=i\log2+\sum_{k=1}^N\frac{x}{k(k+ix)},\qquad\Big|\frac{b_N'}{b_N}\Big|\le C(1+|x|),\qquad\Big|\Big(\frac{b_N'}{b_N}\Big)'\Big|=\Big|\sum_k\frac1{(k+ix)^2}\Big|\le\frac{\pi^2}6 .
+\]
+Let $G_N=w\psi b_N^2$. As $(\log w)'$, $(\log\psi)'$ and their derivatives grow at most polynomially and $|G_N|\le\psi/\pi$, we have $|G_N''|\le C(1+|x|)^2\psi$ and $\|G_N''\|_1\le C$ uniformly in $N$; boundary terms vanish. Two integrations by parts give $|\int_{\mathbb R}G_Ne^{2ixH_N}dx|\le\|G_N''\|_1/(4H_N^2)\le C/(\log N)^2$. Since $\sum_{n\ge1}\frac2{2n+1}(\log 2n)^{-2}<\infty$, the oscillatory part is $O(1)$. (Taking pointwise asymptotics before integrating would fail: the pointwise constant diverges as $x\to0$.)
+
+\emph{Step 6.} By Steps 3--5 and (A.2), $J_m=\frac5{24}\log m+O(1)$, so $P_m(i)\ge P_0e^{J_m}\ge c\,e^{Im^2}m^{5/24}$. With input (iii), $\mathcal Z_{m,m}(1)=P_m(1)/P_m(i)\le Cm^{3/8-5/24}=Cm^{1/6}$. Embedding two disks in the cylinder (F~Section~8.3, (8.12), p.~72) gives $W_y(cN)^2\le\mathcal Z_{m,m}(1)$, hence $W_y(t)\lesssim(1+t)^{1/12}$, which is directly the nesting upper bound of Theorem 1.3. The full upper bound of Theorem 1.3 also uses the domain comparison and the occupancy and macroscopic chord estimates of Section~8.3 (pp.~72--73), which are unchanged; the tilted periodic double strip of Section~10.4 used for (1.2) uses only the cylinder upper bound, which this item supports. The route does not use the cross-scale phase comparison of Section~8.2.
+
+Numerically, $J_m-\frac5{24}\log m=0.53869,\,0.54065,\,0.54133,\,0.54157,\,0.54165$ for $m=1,2,4,8,16$, and about $0.541$ for $m=2,\dots,256$, in two independent computations.
+
+\paragraph{Provenance.} Found, with the proof, by GPT-6.3 Astra; the same route (Jensen trace with rate-controlled orthogonal polynomial asymptotics, and $A_m(0)\le C$ from fixed $g$ alone) was proposed independently by Claude Opus 5.5, with matching numerics but no written proof. A second review by GPT-6.3 Astra recomputed the numbers and found the argument sound.
+
+\subsection{Lemma 3.2: interlacing along the contraction and the relative approximation}\label{A5}
+\paragraph{Place.} F Section~3.2, Lemma 3.2 (pp.~15--18): (a) the continuous contraction preserving interlacing (p.~16); (b) the polynomial approximation with relative error $e^{-N}$ (p.~17). This lemma serves only (1.1), which is also covered by the Lean formalization.
+
+\paragraph{What is abbreviated.} (a) F says, as labels are contracted proportionally to zero, that a root cannot pass one from an adjacent level, without explaining how nondegeneracy of the Gram matrix and continuity of roots persist along the whole deformation. (b) The derivation of the relative error $e^{-N}$ is brief: the constant of Lagrange extrapolation is not given, nor why the error is relative in $L^2(\mu)$.
+
+\paragraph{(a) Interlacing is preserved.} Scale all positive jet labels by a common $\varepsilon\in(0,1]$, $\varepsilon=1$ being the original state. Use the Newton divided differences of $\beta$ as a basis (with multiplicity; subtract the constant first under a vanishing constraint). As $\varepsilon\to0$ the basis tends to the confluent powers $1,x,x^2,\dots$ (from $x$ under the vanishing constraint). Cross growth has a strict margin, so by dominated convergence the Gram pairing is continuous on $[0,1]$. For $\varepsilon\in(0,1]$ the Gram matrix is nondegenerate by the determinant integral, and at $\varepsilon=0$ it is the Gram matrix of polynomials for a positive weight, also nondegenerate. So the characteristic polynomials $p_\varepsilon(\lambda)=\det\int VB^{\top}(x-\lambda)\,d\mu'$ have coefficients continuous on $[0,1]$ and nonzero leading coefficient ($\pm$ the Gram determinant); the roots of each level are continuous as unordered multisets and bounded. For each $\varepsilon$, the sign-change argument of F (p.~16) gives that all roots are positive reals, adjacent levels share no root, and each level's space is Chebyshev on the positive half-line with a nested flag. At $\varepsilon=0$ interlacing is strict (F p.~16): orthogonal polynomials of adjacent degrees for one weight interlace strictly, and for the first adjacent pair of the second chain $[p_k-p_k(0)p_{k-1}/p_{k-1}(0)]/x$ alternates in sign at the positive roots of $p_k$ and has exactly $k-1$ intermediate roots. Let $\mathcal I$ be the set of $\varepsilon$ where adjacent levels interlace strictly. It is open by continuity of roots. It is closed: if strict interlacing fails at a limit $\varepsilon_*$, either (i) roots of adjacent levels coincide, or (ii) two roots of one level coincide, which squeezes the root of the adjacent level between them to the same point and reduces to (i); and (i) is excluded since adjacent levels share no root. As $0\in\mathcal I$ and $[0,1]$ is connected, $\mathcal I=[0,1]$.
+
+Finally let the levels $\lambda$ and $\mu$ interlace (root counts differing by at most one) and $f=\log r$ be monotone. Since $r(x)=(x+y^2)/(x+z^2)\to1$ as $x\to\infty$, $f\to0$, so $0$ lies in the closure of the range of $f$ and $\sup|f|\le\sup f-\inf f$ (monotonicity alone does not control the extra term when the counts differ). For increasing $f$ (the decreasing case is symmetric) and equal counts, interlacing $\lambda_1\le\mu_1\le\lambda_2\le\dots\le\lambda_n\le\mu_n$ gives $0\le\sum_i(f(\mu_i)-f(\lambda_i))\le\sum_{i<n}(f(\lambda_{i+1})-f(\lambda_i))+(f(\mu_n)-f(\lambda_n))\le\sup f-\inf f$; when the counts differ by one there is one extra term, at most $\sup|f|$. So $|\sum f(\mu_i)-\sum f(\lambda_i)|\le2(\sup f-\inf f)$. For fixed parameters $r\in[y^2/z^2,1)$, for growing parameters $r\in[1,2)$; in both cases the range is bounded independently of $t,N$, each step crosses at most two levels, so the constant is uniform, and the positive mixtures weighted by their partition functions in the integral over $g$ lose no constant at degenerate endpoints.
+
+\paragraph{(b) Relative $e^{-N}$ approximation.} Take $2L<c<b$ and $q=w_L=\tan^2(\alpha L)<1$. By (3.3) the $P_j$ are orthonormal in $L^2(\mu_c)$, and for $|m|<c/2$, $A_m=\sum_jP_jw_m^j$ is an $L^2$ expansion (also for derivatives). Let $h\in M$ with $\|h\|_{\mu_c}=1$. In the basis $P_j$, its coefficients for $j\ge N$ are $q^jp_0(j)$ with $\deg p_0<N$, so $|p_0(j)|\le q^{-j}\le q^{-2N}$ for $j=N,\dots,2N-1$. Lagrange interpolation at the nodes $N,\dots,2N-1$ has basis functions with
+\[
+ |\ell_i(j)|\le\frac{j^{N-1}}{(i-N)!(2N-1-i)!}\le\frac{2^{N-1}j^{N-1}}{(N-1)!}\le(C_1j/N)^N,
+\]
+so $|q^jp_0(j)|\le Nq^{j-2N}(C_1j/N)^N\le e^{-c_1j}$ for $j\ge D_0:=C_2N$ with $C_2$ large. In the generating function, Cauchy estimates on a small circle in $w$ with $|m|\le c/4$ give $|P_j(p^2)|\le C_3^{j+1}e^{cp/4}$. Let $h_{D_0}$ be the truncation to degrees $<D_0$; then $\|h-h_{D_0}\|_{\mu_c}\le Ce^{-c_1D_0}$. The density of $\mu_c$ is $\asymp e^{-cp}$, so $\int_{p>C_4N}|h_{D_0}|^2d\mu_c\le C^{2D_0}e^{-cC_4N/2}$, small for large $C_4$; so at least half of the $\mu_c$-norm of $h$ lies in $p\le C_4N$, where $\mu\gtrsim e^{-C_5N}\mu_c$, and $\|h\|_\mu\ge ce^{-C_5N/2}$. Now take $D=CN$ with $C$ large (enlarged after fixing $D_0,C_4$) and let $Q_D$ be the truncation to $j<D$ in the orthonormal basis $\{P_j\}$ of $L^2(\mu_c)$, the orthogonal projection onto $\mathcal P_{<D}$ there. Since $\mu\lesssim\mu_c$ globally,
+\[
+ \|h-Q_Dh\|_\mu\le C\|h-Q_Dh\|_{\mu_c}\le Ce^{-c_1D}\le e^{-N}\|h\|_\mu,
+\]
+a \emph{relative} error. Let $\iota=Q_D|_H$; operator norms, adjoints and polar decompositions below are in $L^2(\mu)$. Then $\|\iota-\mathrm{id}\|\le e^{-N}$, and in the polar decomposition $\iota=U_0|\iota|$ the isometry $U_0$ from $H$ onto its image $V\subset\mathcal P_{<CN}$ has $\|U_0-\mathrm{id}\|\le Ce^{-N}$. As $r$ and $r^{-1}$ are bounded, the compressions $U_0^*rU_0$ and $\Pi_Hr\Pi_H$ have spectra in $[\inf r,\sup r]$ and their log-determinants differ by $\le\dim H\cdot Ce^{-N}=O(Ne^{-N})$. For the comparison of dimensions: enlarging the space, Schur complements lie between $\inf r$ and $\sup r$, so the determinant decreases with dimension if $r\le1$ and increases if $r\ge1$; at the lower end $\mathcal P_{<N}\cap\ker\mathrm{ev}_0\subset H$, and one extra dimension costs a constant.
+
+For fixed $0<y<z$, $r\le1$, so $\det_{\mathcal P_{<CN}}\lesssim\det_H\lesssim\det_{\mathcal P_{<N}}$, and by F (pp.~17--18) both ends are $\asymp N^{b(y-z)/\pi}$, which is (3.2). For growing parameters $y^2=2z^2=2N^{3/2}$ one has $1\le r\le2$, and we need and prove only $1\le\det_Hr\le\exp(o(N))$ (compression notation): the lower bound since the spectrum lies in $[1,2]$; the upper bound since the determinant increases with dimension, so $\det_Hr\le(1+O(Ne^{-N}))\det_Vr\le(1+o(1))\det_{\mathcal P_{<CN}}r=(1+o(1))R_{\mu,CN}(r)$, and $R_{\mu,n}(r)\le\exp(o(N))$ for $n\asymp N$ by F p.~18. Interlacing transfers this to the original expectation at bounded cost; this is the second sentence of Lemma 3.2, that the expectation is at most $\exp(o(N))$.
+
+The two-sided form $\asymp N^{b(y-z)/\pi}$ does not extend to growing parameters, and F does not claim it: it would require $\log\det\approx\frac b\pi(1-\frac1{\sqrt2})y\log N$, whereas following F pp.~17--18 with $n\asymp N$ and $c=b+\varepsilon_0$, Cauchy--Schwarz, the kernel-ratio identity and comparison with $W'$ give $R_{\mu,n}(r)^2\le R_{\mu,n}(r^2)\lesssim K_{n,\mu_c}(-y^2)$; on the circle of radius $r_0=e^{-y/n}$ in the even generating function, $|P_j(-y^2)|\le e^{2y}(1-r_0^2)^{-1/2}((1+r_0)/(1-r_0))^{cy/\pi}$ for $j\le n$, and $1-r_0\asymp N^{-1/4}$ gives $\log R_{\mu,n}(r)\le\frac c{4\pi}y\log N+O(y+\log N)$; with $\varepsilon_0=b/10$, $c/4=0.275b<(1-1/\sqrt2)b\approx0.293b$.
+
+\paragraph{Provenance.} Found by Claude Opus 5.5 (two places judged abbreviated); independently checked step by step by GPT-6.3 Astra (real roots, strict interlacing, constants independent of $t$, relative approximation), whose steps the argument above follows. Revised after a second review by GPT-6.3 Astra, which removed an overextended final sentence and added the bound $\sup|f|\le\sup f-\inf f$.
+
+\subsection{Open and closed thresholds in (8.12)}\label{A6}
+\paragraph{Place.} F Section~8.1, proposition on the bounded cost of large specified lifts (p.~68), which deletes polygons of diameter \emph{strictly greater} than $c_2N$; and the upper bound in (8.12), F Section~8.3 (p.~72), which deletes polygons of diameter $\ge cN$.
+
+\paragraph{What is abbreviated.} One threshold is open and the other closed, and F does not say which $c_2$ covers polygons of diameter exactly $cN$.
+
+\paragraph{Argument.} Write $c_{\rm disk}$ for the small radius ratio of (8.12). Take $c_2=c_{\rm disk}/2$ in the proposition: specified lifts of diameter $\ge c_{\rm disk}N$ have diameter $>c_2N$, so their total single-polygon mass is at most $C_{c_{\rm disk}/2}$, independently of $N$. Let $\mathcal B$ be the deleted family (essential separating polygons and contractible separating polygons of diameter $\ge c_{\rm disk}N$), each with full weight $a_L=2\kappa^{|L|}$. Essential separating polygons meet the horizontal segment joining the two marks, so their single-polygon mass is bounded by the first assertion of the proposition on cylinder barriers and height tails (F~Section~7.2, p.~61); contractible ones are covered by the proposition with $c_2=c_{\rm disk}/2$ applied at each mark. So $\sum_{\mathcal B}a_L\le C_{c_{\rm disk}}$. Fixing the retained polygons and forgetting all avoidance constraints involving deleted ones costs at most $\prod_{L\in\mathcal B}(1+a_L)\le\exp(\sum_{\mathcal B}a_L)\le e^{C_{c_{\rm disk}}}$ (first for finite families, then by monotone limits). A retained polygon has specified lift of diameter $<c_{\rm disk}N$, and every point of the lift is within the diameter of the surrounded mark, which lies in the convex hull; so retained polygons lie in the open disk $B(y,c_{\rm disk}N)$. Thus the equality case is covered on both sides: polygons of diameter exactly $c_{\rm disk}N$ are deleted (cost $C_{c_{\rm disk}/2}$), and retained ones lie in the open disk. For instance, for $N=6$ and $t^2=4/3$ the two smallest polygons surrounding the mark have diameter exactly $t$; they are deleted under $\ge$ although they lie in the open disk, so only one inclusion is needed.
+
+\paragraph{Provenance.} Found by GPT-6.3 Astra, with the example; the same choice was written independently in a second GPT-6.3 Astra session. Confirmed by one vendor only; Claude Opus 5.5 checked both directions of (8.12) but did not single out the threshold.
+
+\subsection{The holomorphy radius in the nome}\label{A7}
+\paragraph{Place.} F Section~9.6 (pp.~93--95), the analyticity in the nome of the desingularized finite expression near nome zero; compare the similar statement in Section~5.4 (p.~48).
+
+\paragraph{What is abbreviated.} F says the lifted finite sum is holomorphic ``near'' nome zero. The maximum modulus principle on $|q|=e^{-R}$ requires the disk to lie in the domain of holomorphy, with radius bounded below independently of $N,d,k,\lambda$. F does not give this radius.
+
+\paragraph{Argument.} By F~Section~4.4 (p.~32), $S_T(w)=2\sinh w\prod_{n\ge1}(1-e^{-2nT+2w})(1-e^{-2nT-2w})$ with $q=e^{-T}$, with zero set $\{w\in i\pi\mathbb Z\}\cup\{w=\pm nT+i\pi k:\ n\ge1\}$; the factor $1-e^{-2nT\pm2w}$ does not vanish when $|\Re w|<n\Re T$. The denominators are of two kinds. (1) $S_T(w+iu)$ with $w$ a split rapidity difference, $|\Re w|\le\varepsilon$, and $u$ a fixed real shift: zeros other than those of $\sinh$ need $\Re T\le\varepsilon$, and the $\sinh$ zeros do not depend on the nome. The width is measured in the actual argument of each denominator; if it involves two integration centers, $\varepsilon$ includes the radii of both residue circles. (2) In the magnetic factor $U_T$: $S_T(w+ix_e+iL)$, which on the disk $|q|<e^{-R_0}$ below and in the above range has only $\sinh$ zeros, and $S_T(w-T/2+4iL)^2$, whose zeros are at $\Re w=\pm\Re T/2+n\Re T$, at distance at least $\Re T/2$. The $\sinh$ ratio in $U_T$ gives $e^{3iL}(1-qe^{2w+2iL})/(1-qe^{2w+8iL})$, the prefactor $e^{3iL}$ cancels against $e^{-3iL}$, and $U_T$ is single-valued in $q$. The central Poisson factor $\sum_le^{-2Tl^2+4lX}$ converges absolutely for $\Re T>0$, and $\tau_T^2$, a ratio of values of $S_T$ at fixed points, has no zeros for $|q|<1$ and has an analytic square root on the disk.
+
+Choose $R_0>0$ with $R_0/2$ larger than the sum of the residue circle radius and $\varepsilon$; F's small residue cycles allow this sum to be below $\frac12$, and then $R_0=1$. On $|q|<e^{-R_0}$ the residues enclosed by the contours are those at $q=0$, with no new poles entering, and each residue is a finite combination of ratios of $S_T$ (with derivatives) at fixed points, hence holomorphic in $q$. The collision divisors are nome-independent hyperplanes, and they are removable (F p.~95) as follows. For each finite set of parameters multiply by a power $\ell^k$ of the defining function of the hyperplane to clear denominators, obtaining a holomorphic $G=\ell^kF$ on the disk. Then $F$ is removable along the hyperplane if and only if the normal Taylor coefficients of $G$ of orders $0,\dots,k-1$ vanish on it. These coefficients are holomorphic in $q$ (and the tangential variables); by the real-period regularity of F they vanish for small positive real $q$ (large real period); by the identity theorem they vanish on the connected disk. Removing the hyperplanes one at a time, the function extends across their intersections (codimension $\ge2$, by Hartogs-type extension). Fixed pole positions alone would not give removability; F's real-period regularity is used here. The radius $e^{-R_0}$ does not depend on $N,d,k,\lambda$: the zero sets do not, these only add factors. Finally, the circle $|q|=e^{-R}$ of the maximum principle is inside the disk: by F p.~93, $R=2a_0^{-1}\log N+g+O(S_0)\ge g-O(S_0)>R_0$ since $g\gg S_0$, and over the whole range $|T-R|<\pi+1$ likewise $\Re T\ge g-O(S_0)-\pi-1>R_0$.
+
+\paragraph{Provenance.} Found and quantified by Claude Opus 5.5; GPT-6.3 Astra made the qualitative observation that the shifted products have no new zeros at bounded rapidity differences, allowing a fixed lower radius. The quantification is confirmed by one vendor only. A second review by GPT-6.3 Astra found it sound under the small-contour condition.

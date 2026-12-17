@@ -27,7 +27,7 @@ The GPT-6.3 Astra reviews read a text extraction of F. Every typographical doubt
 
 ## Supplements
 
-None of these overturns a step; each writes out an argument that is abbreviated in the source. They are in Appendix B of the paper (#1–#7, #9) and in the body (#8, #10).
+None of these overturns a step; each writes out an argument that is abbreviated in the source. Items #1–#7 are in Appendix A of the paper; #8 and #10 are in the body (Section 7, "Order of integration in detail"; Section 5, "Proof of the chain estimate"). Item #9 is not a remark on F and is not in the paper. All were written up by Claude Opus 5.5.
 
 | # | Place | Content | Independent confirmation |
 |---|---|---|---|
@@ -38,11 +38,11 @@ None of these overturns a step; each writes out an argument that is abbreviated 
 | 5 | F Lemma 3.2 | Continuation of the interlacing and polynomial approximation of e^{−N} | Both vendors; serves only (1.1) |
 | 6 | F (8.12) | Unifying open and closed thresholds (c₂ = c/2) | One vendor, plus a second Astra session |
 | 7 | F §9.6 | Quantified holomorphy radius of the nome disc (\|q\| < e^{−1}) | One vendor, plus a qualitative remark from Astra |
-| 8 | `slow.tex` | Order of integration for shared giant jumps; four-case table | Both vendors passed the argument; text expanded |
-| 9 | F text | Four extraction artefacts recorded with the typeset form | Original PDF |
-| 10 | `fast.tex` | Complete proof of the chain estimate | **PENDING (v2)** |
+| 8 | Section 7 (`slow.tex`) | Order of integration for shared giant jumps; four-case table | Both vendors passed the argument; text expanded |
+| 9 | F text | Four places where the text extraction differs from the PDF; the typeset formulas are correct (not in the paper) | Original PDF |
+| 10 | Section 5 (`fast.tex`) | Complete proof of the chain estimate | Outline by Claude Opus 5.5; full proof reviewed step by step by GPT-6.3 Astra (two rounds) |
 
-**PENDING (v2):** a non-author GPT-6.3 Astra review of the first written version of these supplements found 5 sound and 5 needing revision (#2, #3, #5, #8, #10), none wrong in substance. The revised version and its review verdict will be recorded here.
+**Review of the supplements.** GPT-6.3 Astra, in a session without the authoring context, reviewed the written supplements in three rounds. Round 1 (first version): 5 sound (#1, #4, #6, #7, #9), 5 needing revision (#2, #3, #5, #8, #10), 0 errors. The revisions removed claims that were too strong (an ordering argument in #3 replaced by the one-sided residue prescription of F §4.4; an over-extended final sentence in #5; a bin interface in #10) and fixed constants and bookkeeping (#2, #8). Round 2 (revised version): 8 sound, local corrections needed in #3 and #10, 0 errors. These corrections are in the released text; a final check of them by GPT-6.3 Astra was in progress at the time of writing. No round found a need for a new external input or a problem with the conditional manuscript.
 
 ## Final check and literature search (17 December 2026)
 
@@ -55,5 +55,5 @@ None of these overturns a step; each writes out an argument that is abbreviated 
 1. F is an AI-generated preprint without peer review. Our verification is internal reading plus finite computation, not external refereeing or formalization.
 2. The Lean formalization covers only (1.1) and was not rebuilt locally; (1.2) and (1.3) are not formalized.
 3. Steps checked only by logic or algebra, not testable in finite dimension: the current expansion and analytic continuation in F §5 and its extension in §§9.4–9.5; the spectral bound in Lemma 9.1 (algebra only); the limit of A_m(iπ/2) in §6 (numerically stable only).
-4. Supplements #6 and #7 have one cross-vendor reader; #10 awaits its review (see above).
+4. Supplements #6 and #7 have one cross-vendor reader. The last local corrections to #3 and #10 had not been re-reviewed at the time of writing.
 5. Finite checks cannot exclude errors that appear only at large scale.
