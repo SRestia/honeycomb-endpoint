@@ -49,7 +49,7 @@ The irreducible-bridge decomposition, turn geometry, multi-turn block estimates 
 
 ## How to cite
 
-Shuo Zhang, *Endpoint concentration at every length for honeycomb walks*, preprint, version 1.0, Zenodo, 2026. [doi:10.5281/zenodo.25332946](https://doi.org/10.5281/zenodo.25332946).
+Shuo Zhang, *Endpoint concentration at every length for honeycomb walks*, preprint, version 1.0, Zenodo, 2026. [doi:10.5281/zenodo.25332946](https://doi.org/10.5281/zenodo.25332946) (all versions: [doi:10.5281/zenodo.25332945](https://doi.org/10.5281/zenodo.25332945)).
 
 ## Reproduction
 
