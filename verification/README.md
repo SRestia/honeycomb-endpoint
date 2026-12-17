@@ -55,5 +55,5 @@ None of these overturns a step; each writes out an argument that is abbreviated 
 1. F is an AI-generated preprint without peer review. Our verification is internal reading plus finite computation, not external refereeing or formalization.
 2. The Lean formalization covers only (1.1) and was not rebuilt locally; (1.2) and (1.3) are not formalized.
 3. Steps checked only by logic or algebra, not testable in finite dimension: the current expansion and analytic continuation in F §5 and its extension in §§9.4–9.5; the spectral bound in Lemma 9.1 (algebra only); the limit of A_m(iπ/2) in §6 (numerically stable only).
-4. Supplements #6 and #7 were each found by one vendor; the other vendor checked them only in the supplement review rounds, not in an independent section reading.
+4. Supplements #6 and #7 have thinner cross-checking: for #6, two GPT-6.3 Astra sessions independently gave the same threshold choice; for #7, Claude supplied the explicit radius and GPT-6.3 Astra later checked it under the small-contour condition.
 5. Finite checks cannot exclude errors that appear only at large scale.
