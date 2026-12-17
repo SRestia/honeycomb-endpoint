@@ -1,0 +1,20 @@
+\subsection*{Local hypotheses for the lower span bound}
+For the remainder we spell out the stronger version of the finite-history input. Write $\mathcal R$ for the measure on all finite strings of irreducibles with weight $\rho^L$, including the empty string. Write $H(P)$ for the sum of heights of a string $P$. Use neighboring launches and the order convention of Lemma~\ref{probe}, and allow either orientation. For a fixed irreducible $I$ define
+\[
+ D(h,I)=\sum_{P:\,H(P)<h/L_*}\rho^{L(P)}
+      \Prob_A\{E(h)\text{ for } PI,A\}.
+\]
+Here $A$ is a fresh renewal string, stopped at its first renewal at or above $h$. Only $H(I)\ge h$ is used, and $L_*>1$ is a sufficiently large fixed constant. When read from the opposite end, reverse $I$, turn it upside down and reanchor it. Write this version as $I^\leftarrow$.
+The following local estimates from \cite[Theorem 6.2, (19)]{mass} suffice. For a dyadic $r\ge1$, and $1\le h,h_1,h_2\le r$,
+\begin{equation}\label{ordered}
+ \begin{aligned}
+ \Prob(E(h))&\le C h^{-\be},\\
+ \E_p[\mathbf1_{\{r\le H(I)<2r\}}D(h,I)]&\le C r^{-\be},\\
+ \E_p[\mathbf1_{\{r\le H(I)<2r\}}D(h_1,I)D(h_2,I^\leftarrow)]&\le C r^{-\be}.
+ \end{aligned}
+\end{equation}
+The two worker strings in the last line are independent given the one shared jump. We denote the three integrals by $E$ (its probability), $F$ (at zero width threshold) and $F_{12}$ as in that reference. Increasing $L_*$ only decreases the sums, so one constant $L_*=L_2$ suffices for both.
+
+The small-return estimate of \cite[Lemma 8.2, (32)]{mass} is not an extra hypothesis. We deduce the version needed here from (I) and the first line of \eqref{ordered} in Section~\ref{slow}, see \eqref{return}.
+
+A consequence of the first line of \eqref{ordered} is that the probability that two independent strings from adjacent ports are disjoint up to their respective first hits of line $h$ is at most $Ch^{-\be}(1+\log h)^2$. For completeness, stop both at the first renewal reaching $h/4$. If both stops are below $h$, order follows from the crosscut argument. Otherwise mark each jump overshooting to at least $h$ at this stop, with birth height plus one in a dyad $f_i$. Retain the ordered test at a small fixed fraction of $\min f_i$, taken as trivial for bounded minima. These earlier stops precede all marked births on their own strings and both first hits. Each marked birth has remaining occurrence mass at most $C f_i^\be$ after its test stop, by summing $B_j$, and each fresh marked jump costs $C h^{-\be}$. Thus each choice of one or two dyads costs at most $C h^{-\be}$ including the test. Summation gives the claim, as in \cite[Corollary 6.5]{mass}.

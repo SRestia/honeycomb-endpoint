@@ -1,0 +1,47 @@
+\section{Which finite estimates are needed?}\label{finite}
+
+Here we record two reductions for the reader checking the hypotheses. They separate the use of a length estimate from the use of geometric avoidance. Write $B_h$ for the mass of strict bridges from one port to a free endpoint at height $h$ and $B_h[f]$ for the corresponding sum with insertion $f$. Put $B_0=1$. The three finite estimates in \cite[Theorem 1.1, (1.1)--(1.3)]{uniform} are
+\begin{equation}\label{finiteb}
+ B_h\asymp h^{-1/4},\qquad B_h[L]\le C h^{13/12},\qquad
+ B_h[\mathbf 1_{\{L\ge c h^{4/3}\}}]\ge c h^{-1/4}.
+\end{equation}
+
+\begin{lemma}\label{finiteI}
+The estimates \eqref{finiteb} imply (I).
+\end{lemma}
+\begin{proof}
+If only large heights are given, append a fixed bridge at the top to see that all the smaller positive heights have finite mass and first moment. Define
+\[
+ b(s,u)=\sum_{h\ge0}e^{-s h}B_h[e^{-uL}],\qquad
+ p(s,u)=\sum_{\text{irreducible }I}\rho^{L(I)}e^{-s H(I)-uL(I)} .
+\]
+For $s>0,u\ge0$, the bridge decomposition gives $b(s,u)=1/(1-p(s,u))$ by nonnegative summation. Since $b(s,0)\asymp s^{-3/4}$ as $s\downarrow0$, the total irreducible mass is one and the first transform estimate follows.
+
+Choosing one irreducible and weighting by its length gives
+\[
+ b(s,0)^2\,\E[L e^{-sH}]
+ =\sum_{h\ge1}e^{-s h}B_h[L]\le C s^{-25/12}.
+\]
+Indeed the other terms of the product are the bridges before and after that piece and the lengths of the possible marked pieces add to the whole length. Thus $\E[L e^{-sH}]\le C s^{-7/12}$. With $u=s^{4/3}$,
+\[
+ 1-p(0,u)\le 1-p(s,0)+u\E[L e^{-sH}]\le C s^{3/4}.
+\]
+For the reverse inequality use the long-bridge bound for $h\in[1/s,2/s]$. There $1-e^{-uL}$ is bounded below on the indicated long set, hence $b(s,0)-b(s,u)\ge c s^{-3/4}$. Now
+\[
+ 1-p(0,u)\ge p(s,0)-p(s,u)
+ =\frac{b(s,0)-b(s,u)}{b(s,0)b(s,u)}\ge c s^{3/4}.
+\]
+Since $s^{3/4}=u^{9/16}$, this proves (I).
+\end{proof}
+
+\begin{lemma}\label{probe}
+Suppose the height assertion in (I) holds. For two independent infinite renewal strings started at neighboring ports, stop each at its first renewal at or above $h$. Call the event of disjointness below $h$, with both the minimum and maximum abscissae at every level below $h$ ordered as at the sources, $E(h)$. Then the estimate $\Prob(E(h))\le C h^{-3/4}$ of \cite[Theorem 6.2]{mass} implies (II).
+\end{lemma}
+\begin{proof}
+Take $0<\eta<1$ and $h=\lfloor k^{4/3-\eta}\rfloor$. The chance that either list fails to reach $h$ in $k$ increments is at most $2e\exp(-c k h^{-3/4})$ by (I). Otherwise on the extendibility event the two extensions are disjoint crosscuts between the common bottom and top lines. They have the required order at each intermediate level: a point of the right crosscut strictly to the left of the leftmost point of the other could be joined to the left side of a large rectangle by a horizontal ray missing the left crosscut. This contradicts separation. The opposite extreme follows by reflection. All visits below $h$ occur by the stopping renewals, so the order holds for the tested histories. Thus the probability in (II) is at most
+\[
+ 2e\exp(-c k h^{-3/4})+C h^{-3/4}
+ =O_\eta(k^{-1+3\eta/4}).
+\]
+This suffices with arbitrarily small $\eta$.
+\end{proof}

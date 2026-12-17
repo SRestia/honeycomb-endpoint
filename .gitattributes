@@ -1,0 +1,4 @@
+*.tex -text
+checks/*.py -text
+checks/REPLAY.txt -text
+*.pdf binary

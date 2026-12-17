@@ -1,0 +1,304 @@
+3.13.9 sympy 1.14.0 mpmath 1.3.0 python-flint 0.9.0 numpy 2.3.5
+e688b83fd1b0dbe49e4d875ce47d0d75d4486ad3c4f387667980c9d0db438832 audituniform9.py
+c628e07ca79781e01e4e880c13c8af91780af938c882f0d9f3a81cba69945f11 check_walks.py
+614a4079afe0813e6d3622c7e56b77b98126c9e26c83473fa27b9a70ccc418b9 exact_probe.py
+88be507e9e319a605e808a56a7f54a579ac34a95676bd0f25676525f25a511db frontier.py
+85fb60dc4521092992559ef60b8f64a327bff1cf4be6fd0fe1aff2b9e3039f68 polycheck.py
+e03279acd7cac0fe1b6169e95b2330c1bbeef5809e0d92cd6c614b1347c7dc33 replay.py
+0e5ca0bed0e32a5b2fa32aee97faaa27b69852068251783ca0c90307c84c146e uniform9_finite.py
+1c49af069247f9c4e845f6b15d526ac8e8b91d5978f4acc0208bca85e25baa78 uniform_algebra.py
+5dd37a8f27fcd6d7475d27bc5699578be990bca84b1421b936af9b37dccac802 uniform_kernel.py
+0233c16a395bccef0b230e61d07bbbb7d55b8ca83fc5e1e8fdd9ce5ec6b17d08 uniform_local.py
+caf0519f5d6c0e25edc64b017b70799ec79554d8931208cd1b41a4f9843fb4d5 uniform_marked.py
+2d036b7e1f4e14c358413a059876694929c9f444f30cd8163b7cae8b89f53192 uniform_pairing.py
+15195cea6ecc0597623aaf27587908ad6447d6fffe18d66a28c7d57d74b9a5ba uniform_periodic.py
+d518caf808f6a85ce092a817a133efc09e919a590cd8765d52663a678fb9f9d5 uniform_positive.py
+1f444285e6f53f3e767d139cec8316b263cb1a3e0cbc0fc793f3d0a53c485cf3 uniform_weyl.py
+894abb0d0938343771ad0f9a51e1dc5094b1f8dd5b22a4e6e2c2a4813583771c uniform_zero.py
+python -X utf8 uniform_local.py
+transpose OK
+unitary OK
+pi shift OK
+crossing OK
+swap OK
+rank one OK
+rank three OK
+Omega OK
+column fusion OK
+row fusion OK
+Yang-Baxter OK
+boundary inversion OK
+boundary swap OK
+boundary column fusion OK
+boundary row fusion OK
+reflection OK
+row pair exchange OK
+fused right OK
+fused left OK
+left inverse OK
+range OK
+kernel OK
+boundary zero OK
+boundary shift OK
+boundary pair 0 OK
+boundary pair 4L OK
+Exit 0
+python -X utf8 uniform_periodic.py
+ordered site W fusion OK
+ordered site omega fusion OK
+site exchange OK
+aux rank-one collapse OK
+twist conservation OK
+twisted W OK
+twisted omega OK
+site transpose OK
+cyclic OK
+two-site common vector OK
+two-site exchange OK
+pair fusion OK
+pair deletion OK
+trace, square trace, denominator, coincident cofactor 2 OK
+twist conservation OK
+twisted W OK
+twisted omega OK
+site transpose OK
+cyclic OK
+two-site common vector OK
+two-site exchange OK
+pair fusion OK
+pair deletion OK
+trace, square trace, denominator, coincident cofactor -2 OK
+Pfaffian and cofactor tests OK
+scalar fusion checks OK
+two-point kernel checks OK
+Exit 0
+python -X utf8 uniform_zero.py
+18 site-label telescoping identities and two residue factors OK
+branch indices OK, finite RR constants 34/3 20/3 h*=18 L^2
+full raw finite part with both colors, all counts and first moments symbolic OK
+finite-part source completion OK
+two-period sign cancellation OK
+Exit 0
+python -X utf8 uniform_weyl.py
+energy 0 dimension 1 OK
+energy 1/4 dimension 2 OK
+energy 1 dimension 3 OK
+energy 5/4 dimension 2 OK
+energy 2 dimension 4 OK
+energy 9/4 dimension 6 OK
+energy 3 dimension 7 OK
+energy 13/4 dimension 8 OK
+energy 4 dimension 13 OK
+energy 17/4 dimension 14 OK
+energy 5 dimension 19 OK
+energy 21/4 dimension 20 OK
+energy 6 dimension 29 OK
+energy 25/4 dimension 34 OK
+energy 7 dimension 43 OK
+energy 29/4 dimension 46 OK
+energy 8 dimension 62 OK
+energy 33/4 dimension 70 OK
+basis states 383
+Exit 0
+python -X utf8 polycheck.py
+color +1, leading minor 1, strictly positive powers 0 through 84
+color +1, leading minor 2, strictly positive powers 2 through 168
+color +1, leading minor 3, strictly positive powers 4 through 252
+color +1, leading minor 4, strictly positive powers 6 through 336
+color +1, leading minor 5, strictly positive powers 8 through 420
+color -1, leading minor 1, strictly positive powers 1 through 90
+color -1, leading minor 2, strictly positive powers 2 through 180
+color -1, leading minor 3, strictly positive powers 3 through 270
+color -1, leading minor 4, strictly positive powers 4 through 360
+color -1, leading minor 5, strictly positive powers 5 through 450
+Passed
+Exit 0
+python -X utf8 uniform_algebra.py
+two-site Pfaffian and cofactor identity OK
+fusion, residue and orientation-local identities OK
+two-site vacuum checks OK
+saturation sine product and generating function OK
+Exit 0
+python -X utf8 uniform_kernel.py
+color 1 direct 0.10618968666377936 > 1/50
+color 1 direct 0.06869768099306069 > 1/20
+color 1 direct 4.021172803738637 > 1
+color -1 direct 0.11612154184820953 > 3/50
+passed
+Exit 0
+python -X utf8 audituniform9.py
+U 0 leading principal minors [1, 863/576, 1565/1728, 8737/20736, 587/6912]
+U 1 leading principal minors [2, 3145628159/429981696, 523172667655/34828517376, 296528668970221/11284439629824, 207453726935750659/8666449635704832]
+U 2 leading principal minors [13501825/23887872, 81519761384837/285315214344192, 324486071220905620861/4543715546604414959616, 2075372356948709464315577861/81404771536272224392644132864, 37548855429417465870263205236419/7596042041592633802526409325805568]
+F - (1 - exp(-x)) 0 (z - 1)*(z**2 + z - 1)/(z*(z**4 - z**2 + 1))
+F - (1 - exp(-x)) 4 (z - 1)*(2*z**3 + 3*z**2 + z - 1)/(z*(z**4 - z**2 + 1))
+bulk scalar multipliers verified
+c_i Matrix([[2/3, 37/27, -5/27, -1/9, 34/27]])
+same Matrix([[0, -1, -1, 1, 0], [1, 0, -2, 1, 2], [1, 2, 0, -1, 1], [-1, -1, 1, 0, -2], [0, -2, -1, 2, 0]])
+cross Matrix([[0, 0, 0, 0, 0], [0, 0, 0, 2, 2], [0, 0, 0, 0, 0], [0, -2, 0, 0, -2], [0, -2, 0, 2, 0]])
+WR 0 Matrix([[-1, -1, 1, -1]]) Wll Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]])
+rotated Matrix([[0, -1, -1, 1], [1, 0, -2, 1], [1, 2, 0, -1], [-1, -1, 1, 0]])
+WR 1 Matrix([[0, 0, 0, 0]]) Wll Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+rotated Matrix([[0, 0, 0, 0], [0, 0, 0, 2], [0, 0, 0, 0], [0, -2, 0, 0]])
+Exit 0
+python -X utf8 uniform9_finite.py
+152 test instances, worst normalized discrepancy 4.1971030961739034e-13
+Exit 0
+python -X utf8 check_walks.py 14
+edges 14
+all walks 31560
+end P 19856
+end R 11036
+nonempty exterior bridge 17644
+occupied neighbor 4260
+three bridges 1624
+tied R ends 180
+vacant neighbor 24760
+wide walks 29956
+Exit 0
+python -X utf8 check_walks.py 15
+edges 15
+all walks 59784
+end P 37984
+end R 20832
+nonempty exterior bridge 36240
+occupied neighbor 8656
+three bridges 4184
+vacant neighbor 48160
+wide walks 57816
+Exit 0
+python -X utf8 check_walks.py 16
+edges 16
+all walks 112536
+end P 69288
+end R 38632
+nonempty exterior bridge 70900
+occupied neighbor 17358
+three bridges 7892
+tied R ends 648
+vacant neighbor 94066
+wide walks 109672
+Exit 0
+python -X utf8 check_walks.py 17
+edges 17
+all walks 212400
+end P 131120
+end R 72072
+nonempty exterior bridge 141600
+occupied neighbor 34248
+three bridges 18628
+vacant neighbor 180256
+wide walks 208848
+Exit 0
+python -X utf8 uniform_positive.py
+(1, 1) 1 1 [0.14644660940672623779957781894757548035758203116 +/- 4.97e-48] OK
+(2, 2) 1 1 [0.14644660940672623779957781894757548035758203116 +/- 4.97e-48] OK
+(1, 1, 1) 1 3 [0.087610065690070458685697053834594917565615593108 +/- 6.30e-49] OK
+(2, 2, 2) 1 3 [0.087610065690070458685697053834594917565615593108 +/- 6.30e-49] OK
+(1, 1, 1, 1) 1 8 [0.07352866398365034264655449517874928443525718477 +/- 2.39e-48] OK
+(1, 1, 1, 1) 2 8 [0.04566315355192031866061258544635029239157167114 +/- 2.68e-48] OK
+(1, 2, 1, 2) 2 8 [0.0483041338070376850552315737623559642669582198 +/- 2.38e-47] OK
+(2, 1, 2, 1) 2 8 [0.0483041338070376850552315737623559642669582198 +/- 2.38e-47] OK
+(2, 2, 2, 2) 1 8 [0.07352866398365034264655449517874928443525718477 +/- 2.39e-48] OK
+(2, 2, 2, 2) 2 8 [0.04566315355192031866061258544635029239157167114 +/- 2.68e-48] OK
+(1, 1, 1, 1, 1) 1 20 [0.068275671553660078168006727474520966861971620484 +/- 5.69e-49] OK
+(1, 1, 1, 1, 1) 2 20 [0.034934145313607358726586580876446842589929083855 +/- 2.55e-49] OK
+(1, 2, 1, 2, 1) 2 20 [0.03838104919400432396699494797858101916181528023 +/- 4.03e-48] OK
+(2, 1, 2, 1, 2) 2 20 [0.03838104919400432396699494797858101916181528023 +/- 4.03e-48] OK
+(2, 2, 2, 2, 2) 1 20 [0.068275671553660078168006727474520966861971620484 +/- 5.69e-49] OK
+(2, 2, 2, 2, 2) 2 20 [0.034934145313607358726586580876446842589929083855 +/- 2.55e-49] OK
+(1, 1, 1, 1, 1, 1) 1 50 [0.06570321811668234430307996017218913917713760973 +/- 4.68e-48] OK
+(1, 1, 1, 1, 1, 1) 2 50 [0.03064933633000764320397258651156809704494199228 +/- 2.41e-48] OK
+(1, 1, 1, 1, 1, 1) 3 50 [0.02484251247594634125220143578864155657026751153 +/- 2.88e-48] OK
+(1, 1, 2, 1, 1, 2) 1 50 [0.06551978034511019725152713127411757084078706107 +/- 5.24e-48] OK
+(1, 1, 2, 1, 1, 2) 3 50 [0.02874688622193073317923960854712959582652020562 +/- 7.52e-48] OK
+(1, 2, 1, 2, 1, 2) 2 50 [0.0343689175359183473090802491616878232839857623 +/- 3.83e-47] OK
+(2, 1, 2, 1, 2, 1) 2 50 [0.0343689175359183473090802491616878232839857623 +/- 3.83e-47] OK
+(2, 2, 1, 2, 2, 1) 1 50 [0.06551978034511019725152713127411757084078706107 +/- 5.24e-48] OK
+(2, 2, 1, 2, 2, 1) 3 50 [0.02874688622193073317923960854712959582652020562 +/- 7.52e-48] OK
+(2, 2, 2, 2, 2, 2) 1 50 [0.06570321811668234430307996017218913917713760973 +/- 4.68e-48] OK
+(2, 2, 2, 2, 2, 2) 2 50 [0.03064933633000764320397258651156809704494199228 +/- 2.41e-48] OK
+(2, 2, 2, 2, 2, 2) 3 50 [0.02484251247594634125220143578864155657026751153 +/- 2.88e-48] OK
+Exit 0
+python -X utf8 uniform_marked.py
+T eigenvector 2 3
+T eigenvector 2 3
+eq 9.1 (1, 1) 1 OK
+eq 9.1 (2, 2) 1 OK
+T eigenvector 3 7
+T eigenvector 3 7
+eq 9.1 (1, 1, 1) 1 OK
+eq 9.1 (2, 2, 2) 1 OK
+T eigenvector 4 19
+T eigenvector 4 19
+eq 9.1 (1, 1, 1, 1) 1 OK
+eq 9.1 (1, 1, 1, 1) 2 OK
+eq 9.1 (2, 2, 2, 2) 1 OK
+eq 9.1 (2, 2, 2, 2) 2 OK
+T eigenvector 4 19
+T eigenvector 4 19
+eq 9.1 (1, 2, 1, 2) 2 OK
+eq 9.1 (2, 1, 2, 1) 2 OK
+T eigenvector 5 51
+T eigenvector 5 51
+eq 9.1 (1, 1, 1, 1, 1) 1 OK
+eq 9.1 (1, 1, 1, 1, 1) 2 OK
+eq 9.1 (2, 2, 2, 2, 2) 1 OK
+eq 9.1 (2, 2, 2, 2, 2) 2 OK
+T eigenvector 5 51
+T eigenvector 5 51
+eq 9.1 (1, 2, 1, 2, 1) 2 OK
+eq 9.1 (2, 1, 2, 1, 2) 2 OK
+T eigenvector 6 141
+T eigenvector 6 141
+eq 9.1 (1, 1, 1, 1, 1, 1) 1 OK
+eq 9.1 (1, 1, 1, 1, 1, 1) 2 OK
+eq 9.1 (1, 1, 1, 1, 1, 1) 3 OK
+eq 9.1 (2, 2, 2, 2, 2, 2) 1 OK
+eq 9.1 (2, 2, 2, 2, 2, 2) 2 OK
+eq 9.1 (2, 2, 2, 2, 2, 2) 3 OK
+T eigenvector 6 141
+T eigenvector 6 141
+eq 9.1 (1, 2, 1, 2, 1, 2) 2 OK
+eq 9.1 (2, 1, 2, 1, 2, 1) 2 OK
+T eigenvector 6 141
+T eigenvector 6 141
+eq 9.1 (1, 1, 2, 1, 1, 2) 3 OK
+eq 9.1 (2, 2, 1, 2, 2, 1) 3 OK
+Exit 0
+python -X utf8 uniform_pairing.py 7
+T eigenvector 1 1
+homogeneous contraction 1 0 OK
+T eigenvector 2 3
+homogeneous contraction 2 0 OK
+homogeneous contraction 2 1 OK
+T eigenvector 3 7
+homogeneous contraction 3 0 OK
+homogeneous contraction 3 1 OK
+T eigenvector 4 19
+homogeneous contraction 4 0 OK
+homogeneous contraction 4 1 OK
+homogeneous contraction 4 2 OK
+T eigenvector 5 51
+homogeneous contraction 5 0 OK
+homogeneous contraction 5 1 OK
+homogeneous contraction 5 2 OK
+T eigenvector 6 141
+homogeneous contraction 6 0 OK
+homogeneous contraction 6 1 OK
+homogeneous contraction 6 2 OK
+homogeneous contraction 6 3 OK
+T eigenvector 7 393
+homogeneous contraction 7 0 OK
+homogeneous contraction 7 1 OK
+homogeneous contraction 7 2 OK
+homogeneous contraction 7 3 OK
+Exit 0
+python -X utf8 exact_probe.py
+1 3 [0.8284271247461900976033774484193961571393437507538961 +/- 5.07e-53] identical in Q(zeta_32)
+2 7 [0.74339605859577247885817676992430494606306441349609065 +/- 9.00e-54] identical in Q(zeta_32)
+3 17 [0.6891821178949238291822399207980562431021796130738711 +/- 2.21e-53] identical in Q(zeta_32)
+4 42 [0.65023972803935427420735206798489934808068692481507341 +/- 7.38e-54] identical in Q(zeta_32)
+5 106 [0.6202592795986179338824198005662465366791426297930936 +/- 3.10e-53] identical in Q(zeta_32)
+6 272 [0.59610877199384178687369502048905699991331511851466636 +/- 7.84e-54] identical in Q(zeta_32)
+Exit 0

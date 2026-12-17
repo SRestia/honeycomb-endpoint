@@ -1,0 +1,117 @@
+\section{Planar consequences of strip mass}\label{geometry}
+
+We give the geometric inputs to the ordered tests, using only the first estimate of \eqref{finiteb},
+$B_h\asymp (1+h)^{-1/4}$, with $B_0=1$. We follow the planar argument of \cite[Section 7.1]{uniform} and include the finite-domain form of the boundary comparison, which will give small connecting arches. The last construction replaces the general turning corridor used in \cite[Corollary 4.12]{mass} by two straight corridors and a short arch.
+
+Take the triangular tiling with edge length one and join centers across shared sides. Along a tiling line the ports are the edge midpoints. Perpendicular distances between successive parallel rows are $d_0=\sqrt3/2$. Use band units for normal coordinates and ordinary edge units for horizontal distances. At a horizontal base let $n_0$ point upward and let $n_j$ be its clockwise rotations through $j\pi/3$. Write $Y_j(z)=n_j\cdot z/d_0$. Reflection and rotation give the strip bounds for every such normal. The mass of a family of paths is the sum of $\rho^L$ over that family, counting visited centers. Concatenation through a port between disjoint open regions multiplies weights.
+
+\subsection*{Flux and escape}
+For a finite convex union of closed tiles with source port $a$ on the boundary, a chord enters normally at $a$ and stops on first reaching the boundary again. Write $W$ for its total signed turn, counterclockwise positive. Put $\gamma=3/8$ and $c_*=\cos(\gamma\pi)>0$. We have
+\begin{equation}\label{geomflux}
+ \sum_{\omega:a\to\partial D}\rho^{L(\omega)}
+       e^{i\gamma W(\omega)}=1 .
+\end{equation}
+Indeed stop prefixes at oriented midpoints, just before entering the next center. At a fresh center the two possible continuations preserve the sum since $2\rho\cos(\gamma\pi/3)=1$. Stop also when the next center has been visited already. Such a blocked prefix consists of a stem to the first contact with a simple cycle and one traversal around it, ending just short of the repeated center. Reverse that cycle while keeping the incoming stem midpoint fixed. The stem approaches from outside, since the source is on the boundary. In a counterclockwise traversal the $+\pi/3$ corner at contact is replaced by a $-\pi/3$ turn from the stem. The additional turn is thus $4\pi/3$, and the reverse traversal gives $-4\pi/3$. The two blocked contributions cancel. This proves \eqref{geomflux} by finite summation. Closing a chord along the convex boundary and counting the two right angles shows $|W|\le\pi$, so its real multiplier lies in $[c_*,1]$. In particular on cutting down a domain while retaining the source and its side, the total mass of lost completed chords is at most $c_*^{-1}$ times the mass exiting on new cuts. This upper comparison extends to unbounded domains by convex exhaustion, applying it first to the lost chords contained in each finite truncation.
+
+For a base port $a$ consider the triangle
+\[
+ Y_0(z-a)\ge0,\qquad Y_{\pm1}(z-a)\le t ,
+ \qquad t\in\tfrac12+\mathbb Z_{\ge0}.
+\]
+Let $S(t)$ be the mass to either one of its sloping sides, equal by symmetry. Returns to the base have real multiplier $c_*$ and exits on a sloping side have multiplier $\cos(\gamma\pi/3)$. Hence $S(t)$ is decreasing since base returns increase with $t$. Cutting a strip of height $\lceil 3t\rceil+1$ down to this triangle loses every crossing, so $S(t)\gtrsim(1+t)^{-1/4}$. For the reverse inequality use every source in the middle half of the same base. Each has total sloping-side exit mass at least $2S(t')$ for a common admissible $t'\asymp t$ large enough that the triangle centered at each such source contains the original one. This follows by comparing base returns in the two flux identities. Reverse the chords from each sloping-side port and cut parallel to that side at depth $\lfloor ct\rfloor$ strictly before the middle targets, for a fixed small $c>0$. The new exits have mass at most $B_{\lfloor ct\rfloor}$. Both the number of sloping-side ports and the number of middle sources are of order $t$. Summing and using monotonicity gives $S(t)\lesssim(1+t)^{-1/4}$ at all scales.
+
+Intersecting any convex tiled domain with such a centered triangle of diameter below $R$, of size comparable to $R$, proves the escape bound
+\begin{equation}\label{geomescape}
+ \sum_{\omega:a\to\partial D,\ \diam\omega\ge R}\rho^{L(\omega)}
+ \le C(1+R)^{-1/4}.
+\end{equation}
+Indeed the mass through the new faces is at most $2S(t)$, and bounded scales follow from the real-part inequality. The same bound applies in half-planes, strips and wedges. Truncating by increasing triangles also gives \eqref{geomflux} for those domains, since the mass on the artificial distant faces tends to zero.
+
+\subsection*{Prescribed endpoints on one side}
+Write $K_l$ for the upper half-plane mass between two base ports at distance $l\ge1$. We claim that
+\begin{equation}\label{geomarch}
+ K_l\le C l^{-5/4},\qquad
+ \sum_{\omega:a\to a+l,\ \diam\omega\le A l}\rho^{L(\omega)}
+       \ge c l^{-5/4}
+\end{equation}
+for some absolute $A,c>0$, with the second sum in the same half-plane.
+
+First, the masses from $a$ to successive ports on its right along a flat side decrease, even in a fixed finite convex tiled domain. Take adjacent ports $P<Q$ to the right of $a$ and join them outside, below the side, by a semicircle tangent to their normal rays. The artificial link has weight one and contributes its turn. Sum the prefix conservation law for histories using that link once, starting just after traversing it. The blocked-cycle reversal preserves the single occurrence. A cycle containing the link cannot surround $a$, since its interior meets the base line only between $P$ and $Q$. All blocked pairs still cancel. The link cannot be reused after a continuation because the two incident centers are already visited. If a continuation is blocked immediately at the far anchor, it is included in the same cancellation.
+
+Put $z=e^{i\gamma\pi}$ and denote the two masses in this domain by $K(a,P),K(a,Q)$. The entering flux is $K(a,P)+z^{-2}K(a,Q)$, since the initial chords turn by $-\pi$ and the link turns by $+\pi$ or $-\pi$. For a first hit of $Q$ the continuation from $P$ can exit only between $a$ and $P$, by separation and adjacency. Its additional turn is $+\pi$. After multiplication by $z$ this term is real. For a first hit of $P$, the subsequent chord from $Q$ has turn in $[-\pi,\pi]$, hence after multiplication by $z$ its phase has nonnegative imaginary part. Thus $(K(a,P)-K(a,Q))\sin(\gamma\pi)\ge0$. Exhaustion gives the same monotonicity for $K_l$. Summing the masses for spacings between $l/2$ and $l$ and using \eqref{geomescape} gives the first bound in \eqref{geomarch}.
+
+For the lower bound let $k(t,q)$ be the exit mass from the centered triangle through the side $Y_1=t$ at depth $q$ in direction $n_0$, with coordinates taken from its source. All sizes and depths in these triangle sums are positive half-odd integers. For fixed $0<c_1<C_1$,
+\begin{equation}\label{geomdeep}
+ \sum_{c_1R\le t\le C_1R} k(t,q)\le C_{c_1,C_1} R^{-1/4}
+\end{equation}
+uniformly in $q$. Indeed translate parallel to the base by integral steps so these equal-depth exit ports coincide. The side lines then coincide as well. On reversal the paths run in the common wedge between this line and the base to distinct targets at distance at least $c_1 R$ in band units from the line. Cut parallel to it before the targets and apply the strip bound. Since $\sum_q k(t,q)=S(t)$, averaging $t$ over $[R,2R]$ and discarding $q<\delta R$ costs at most $C\delta R^{-1/4}$. For small fixed $\delta$ the retained average is $\gtrsim R^{-1/4}$.
+
+At this first exit port $p_1$ start the analogous triangle pointing along $n_1$ of size $q$, and exit it through its $n_2$ side at $p_2$. Put $X=Y_1(p_2-p_1)$. The identity $Y_0=Y_1-Y_2$ gives
+\[
+ Y_1(p_1-a)=t,\quad
+ Y_2(p_2-a)=t,\quad Y_0(p_2-a)=X .
+\]
+The second triangle lies beyond the first line $Y_1=t$, before $Y_2=t$, hence above the original base. From $p_2$ use a third triangle pointing along $n_2$ of size $X$ and exit through its $n_3$ side, precisely on the original base. Its interior has $Y_2>t$ and $Y_0>0$, hence also $Y_1>t$. The interiors are disjoint, and both joining lines are crossed exactly once. The terminal spacing is between $c R$ and $C R$ to the right, by the $Y_2$ bound and the sizes of the triangles.
+
+The first two steps have average mass $\gtrsim R^{-1/2}$ since $\delta R\le q\le4R$. Requiring $X\ge\eta R$ loses at most
+\[
+ C R^{-5/4}\sum_{\delta R\le q\le4R}\ \sum_{X<\eta R}k(q,X)
+ \le C_\delta \eta R^{-1/2}
+\]
+by \eqref{geomdeep} first at fixed $q$ and then at fixed $X$. Take $\eta$ small after $\delta$. Appending the third exit adds a factor $\gtrsim R^{-1/4}$. Partition the $t$ range into a bounded number of equal windows of width at most $\min(\delta,\eta)R/3$ and keep one with average at least $c R^{-3/4}$.
+
+On the resulting arch measure let $Z$ be the fraction of levels in that window admitting the construction. For fixed $t$ the two unique crossings recover the cuts. If $t<t'$ both work, the four crossings occur in the order
+\[
+ (Y_1,t),\quad(Y_1,t'),\quad(Y_2,t),\quad(Y_2,t').
+\]
+Indeed at the third crossing the $Y_1$ coordinate is $t+X>t'$. The first, middle and last portions have diameter $\gtrsim R$, the middle one by the gap $X-(t'-t)$. They are chords in the convex regions bounded by the base and the relevant cuts. For instance the middle portion is in $Y_1>t'$, $Y_2<t$, $Y_0>0$. Thus their costs are each $O(R^{-1/4})$ by \eqref{geomescape}, and each intervening bridge costs $B_{t'-t}$. The same estimate holds with $B_0=1$ for a tied pair. All subsequent sources are fixed by the preceding endpoints. With $\mu$ denoting critical mass,
+\[
+ \int Z\,d\mu\gtrsim R^{-3/4},\qquad
+ \int Z^2\,d\mu\lesssim R^{-3/4}R^{-1}\sum_{0\le j\le R}B_j^2
+          \lesssim R^{-5/4}.
+\]
+Cauchy--Schwarz gives mass $\gtrsim R^{-1/4}$ in the spacing window $[cR,CR]$. Taking $R$ a sufficiently large fixed multiple of $l$ and using monotonicity yields $K_l\gtrsim l^{-5/4}$.
+
+To keep the diameter small, sum this last bound on $[l,2l]$ and use \eqref{geomescape} to remove diameter greater than $A_0 l$ for sufficiently large fixed $A_0$. The retained mass is $\gtrsim l^{-1/4}$. Put all retained arches into one convex truncation of diameter $O(A_0 l)$ with the prescribed base, for instance a sufficiently large centered triangle. Apply the finite-domain monotonicity there and divide by the number of spacings. This proves the confined bound of \eqref{geomarch}, enlarging constants at bounded spacings.
+
+\subsection*{Straight corridors}
+Write $(x,y)$ for horizontal displacement and height in bands relative to the source port. For any fixed slope $v\in\mathbb R$ and width proportion $\delta>0$,
+\begin{equation}\label{geomtube}
+ \sum_{\substack{\text{strict bridges of height }h\\
+                  |x-vy|\le\delta h\ \text{throughout}}}
+       \rho^{L}\ \ge\ c_{v,\delta} h^{-1/4}
+\end{equation}
+for all sufficiently large integral $h$. The constants are uniform on compact slope intervals, since a tube of half the width for one slope lies inside the full tube for sufficiently close slopes. We prove this in three steps.
+
+First take $v=0$. Fix a large integer $m$ and vary the $m-1$ joining levels independently and uniformly in windows of width $h/(5m)$ about $jh/m$, $1\le j<m$. The layer heights are comparable to $h/m$. In each use bridges of diameter at most $A$ times the layer height, retaining a fixed fraction of the mass by \eqref{geomescape} and the strip lower bound. By reflection about the normal through the current port we may retain at least half of this mass with horizontal increment towards the original axis. The absolute deviation at each joint is then at most the largest layer diameter. Intermediate deviations are at most twice that much. Choose $A$ first, then $m$ sufficiently large for the required tube.
+
+On the resulting bridges count the fraction of level lists giving such a representation. Every chosen level is crossed once, so the integral of this fraction is $\gtrsim_m h^{-m/4}$. For two lists, sort their union including repetitions. The $m$ gaps between successive windows, including the two outer gaps, cost $O_m(h^{-1/4})$ each by the strip estimate. Each of the $m-1$ within-window differences costs on average
+$O_m(h^{-1}\sum_{j\le h}B_j)=O_m(h^{-1/4})$.
+Thus the second moment is $O_m(h^{-(2m-1)/4})$. Cauchy--Schwarz proves \eqref{geomtube} for slope zero.
+
+This argument also permits concatenating a fixed finite number of available slopes in a strip by prescribing positive fractions of the height. Use joining windows of sufficiently small fixed relative width, and tubes of sufficiently small relative width for the individual segments. Perturbing the joints changes the nominal graph by at most a constant times the sum of the window widths, and the accumulated errors from the tubes are bounded by the sum of their widths. The same moment bounds apply since every gap between windows is still a fixed fraction of $h$. In particular any convex combination of two available slopes is available. Indeed repeat the two slopes in the desired height proportions over a sufficiently large but fixed number of equal periods, so the piecewise linear guide differs from the straight guide by less than a third of the allowed width. Then choose the windows and tubes.
+
+Second, we need short connections in a wedge. In a convex wedge with sides on two nonparallel tiling lines, from a port on one side at distance $t$ from the corner the mass to the other side is comparable to $t^{-1/4}$ for large $t$. The upper bound follows from \eqref{geomescape}. For the lower bound compare the real fluxes in the wedge and in the half-plane of the source side. The missing returns on the source line include all targets on its excluded ray at distances between $2t$ and $4t$ from the source. By \eqref{geomarch} these have mass $\gtrsim t^{-1/4}$ and real multiplier $c_*$. The second side must make up this missing real flux. By \eqref{geomescape} we may also impose diameter at most $A_1 t$ for a sufficiently large absolute $A_1$, since there are only finitely many angles.
+
+Third, let $n$ be the strip normal and $n'$ another normal at angle $\pi/3$. Suppose a direction $e$ is strictly forward for both and \eqref{geomtube} holds for $e$ with strip normal $n'$. Put $\lambda=(n\cdot e)/(n'\cdot e)>0$. We transfer it to $n$. Take a small fixed $\theta>0$ and work modulo translations along the base by integral steps. Choose the first port $p$ on a line normal to $n'$ at $n$-height between $\theta h$ and $2\theta h$. There are $\asymp_\theta h$ choices modulo those translations. Indeed the ports of this orientation form one lattice translate, with one horizontal translation class per possible row height. Choose an integer gap $j$ of $n'$-levels satisfying
+\[
+ (1-5\theta)h\le\lambda j\le(1-4\theta)h .
+\]
+There are $\asymp_{\lambda,\theta}h$ such gaps. From $p$ take a bridge of height $j$ in the $n'$ direction confined to a tube about the line in direction $e$ so narrow that errors in $n$-height are at most $\theta h/4$. Its entire trace is strictly between the original external walls, and its terminal port $q$ lies between $\theta h$ and $5\theta h$ below the top wall.
+
+Join $p$ backwards to the bottom wall in the wedge above that wall and strictly before the first $n'$ line. Join $q$ forwards to the top wall in the wedge below that wall and strictly beyond the second $n'$ line. The source distances to the respective corners are the perpendicular wall distances divided by $\sin(\pi/3)$. Thus both connections have diameter $O(\theta h)$ and mass $\gtrsim_\theta h^{-1/4}$. Choose $\theta$ small enough that neither can touch the opposite horizontal wall. All three portions have disjoint interiors by the two tilted lines. Relative to the actual bottom source the axis error, including the two connections, is $O_e(\theta h)$, which can be made smaller than the prescribed width. Translate along the bottom wall once to fix the required initial port.
+
+Each pair of marked tilted lines recovers the cuts, since each line is crossed once. The first moment of the number of representations is at least $c h^2 h^{-3/4}=c h^{5/4}$. For two representations sort the distinct tilted lines, of which there are at most four, in their crossing order. This is their increasing level order since each is crossed exactly once in the positive direction. The first and last belong respectively to the initial and final joints of some representations. Count from the first joint modulo horizontal translations, with $O(h)$ choices as before. The two outside wedges each cost $O(h^{-1/4})$, and each intervening gap costs $\sum_{j\le C_e h}B_j=O_e(h^{3/4})$ after summing its height. The first connection fixes the translation, and the later ports are determined by the bridges. Assigning the two pairs of marks to the ordered lines costs a bounded factor. Thus the second moment is $O_e(h^{1-1/2+9/4})=O_e(h^{11/4})$. Cauchy--Schwarz gives the required lower bound $c h^{-1/4}$.
+
+Applying this transfer to the normal directions $n'$ gives the two slopes at angles $\pm\pi/3$ from any strip normal. Concatenation yields every intermediate slope. A final transfer gives all strictly forward directions, since each remaining direction is within $\pi/6$ of a neighboring normal. This proves \eqref{geomtube}.
+
+\subsection*{A shallow arch with a distant free endpoint}
+For any fixed $D,\sigma>0$ there is $c=c(D,\sigma)>0$ such that for all large $h$, the upper half-plane arches from the source port at the origin to a port at horizontal displacement in $[Dh,(D+1)h]$, entirely in
+\begin{equation}\label{geomshallow}
+ x>-\sigma h,\qquad 0\le y<\sigma h ,
+\end{equation}
+have total mass at least $c h^{-1/4}$.
+
+Fix one such terminal spacing $l$. Take $0<\delta<D/10$ so small that $4(A+1)\delta<\sigma$ with $A$ from \eqref{geomarch}. For each integer $y_0\in[\sigma h/4,\sigma h/3]$, raise two strict bridges of height $y_0$ from the two ports towards one another. Use straight guides aimed at $(l/2-\delta h/2,y_0)$ and $(l/2+\delta h/2,y_0)$, with horizontal error at most $\delta h/10$. The tubes are disjoint since the separation of their axes is at least $\delta h$ throughout. Their slopes belong to a fixed compact interval, so \eqref{geomtube} gives mass $\gtrsim h^{-1/4}$ in each. Join their tips in the upper half-plane of the common top line by an arch of diameter at most $A$ times their separation, which lies in $[4\delta h/5,6\delta h/5]$. Its mass is $\gtrsim h^{-5/4}$ by \eqref{geomarch}. It lies strictly above the two bridges except at the joints. The choice of $\delta$ ensures \eqref{geomshallow}, including the conversion from Euclidean distance to bands. Traverse the second bridge in reverse.
+
+Let $Z$ be the fraction of the possible heights at which an arch with these prescribed base ports is so represented. Each successful level is crossed exactly twice, determining its two cuts. Thus $\int Z\,d\mu\gtrsim h^{-7/4}$. If two levels $y_0\le y_1$ are successful, the two lower arms together cost $O(h^{-1/2})$. Between the levels there are two strict bridges, since both lines have exactly two crossings and the higher crossings lie inside the lower cap. Their cost is at most $B_{y_1-y_0}^2$, with $B_0=1$. The higher cap joins two now specified ports separated by at least $4\delta h/5$ and costs $O(h^{-5/4})$. Averaging the difference costs $O(h^{-1}\sum_{j\le C h} B_j^2)=O(h^{-1/2})$, so $\int Z^2\,d\mu\lesssim h^{-9/4}$. Cauchy--Schwarz gives mass $\gtrsim h^{-5/4}$ for the chosen terminal port. Summing over the order $h$ possible terminal ports proves the claim.

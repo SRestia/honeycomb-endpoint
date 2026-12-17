@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=teal,linkcolor=teal}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\delta}
+\newcommand{\e}{\varepsilon}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\pending}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\color{red}\small\textbf{Pending.} #1}}\par\medskip}
+\DeclareMathOperator{\diam}{diam}
+\title{Endpoint concentration at every length for honeycomb walks}
+\author{Shuo Zhang (\href{https://orcid.org/0009-0001-3612-7703}{ORCID 0009-0001-3612-7703})\\[2pt]
+\normalsize with GPT (OpenAI), Claude (Anthropic) and Gemini (Google);\\
+\normalsize see the AI-use statement before the references}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the uniform $n$-step self-avoiding walk on the honeycomb lattice we prove that, for every $\gamma>0$, the end-to-end distance lies in $[n^{3/4-\gamma},n^{3/4+\gamma}]$ with probability tending to one as $n\to\infty$ through all integers. Consequently $\E_n R_n^p=n^{3p/4+o(1)}$ for every fixed $p>0$; for $p=2$ this is the classical prediction for the mean-square displacement. Previously the lower bound was known only along a set of lengths of natural density one \cite[Theorem 8.2]{renewal}. The proof depends on the three finite strip estimates (1.1)--(1.3) of \cite[Theorem 1.1]{uniform}, an OpenAI preprint that has not been peer reviewed; this is its only external research input. We checked the proof of that theorem internally, section by section; supplementary arguments for steps that are abbreviated there are given in Appendix~B. The conditional form, from these estimates to the endpoint law, is Theorem~\ref{transferred}.
+
+A bridge joining the global extrema in a lattice normal supplies a macroscopic height. We charge its two turns simultaneously, reserving an independent group of increments for a joint length and height test. Both free tails occur again in an exact-length lower bound, so the unknown tail weights cancel at each length. The argument uses no regularity of unrestricted walk counts, and no density-one conclusion or fixed-length asymptotic as input.
+\end{abstract}
+
+\section{Results and inputs}
+On the regular honeycomb graph, choose an oriented $n$-edge self-avoiding walk $\omega$ uniformly from a fixed vertex. Write $\Prob_n,\E_n$ for this law and $R_n=|\omega_n-\omega_0|$ for the Euclidean endpoint distance.
+
+\begin{mainthm}[all lengths]\label{thmA}
+For every $\gamma>0$,
+\[
+ \Prob_n\{n^{3/4-\gamma}\le R_n\le n^{3/4+\gamma}\}\longrightarrow1
+ \qquad\text{as } n\to\infty \text{ through all positive integers.}
+\]
+The proof relies on \cite[Theorem 1.1]{uniform}: its estimates (1.1)--(1.3), recalled in \eqref{finiteb} below, are the only external research input.
+\end{mainthm}
+
+\begin{maincor}[moments]\label{corB}
+For every fixed $p>0$, $\E_n[R_n^p]=n^{3p/4+o(1)}$ as $n\to\infty$ through all positive integers. In particular $\E_n[R_n^2]=n^{3/2+o(1)}$.
+\end{maincor}
+
+For $p=2$ this is the prediction of Flory and Nienhuis \cite{nienhuis} for the mean-square displacement, recorded as (8) in \cite[p.~9]{dcs}. The sharper asymptotic $\E_n[R_n^2]\sim Dn^{3/2}$ and the conjectured $\mathrm{SLE}_{8/3}$ scaling limit \cite{lsw} remain open. Both results are proved at the end of Section~\ref{derive}, from Theorem~\ref{transferred} and \cite[Theorem 1.1]{uniform}.
+
+\subsection{Related work and credit}
+The argument rests on the OpenAI preprints on critical honeycomb walks (Family 237 of \texttt{openai/math}) \cite{renewal,mass,uniform}. The following are taken from there: the finite bridge estimates \cite[Theorem 1.1]{uniform}; the decomposition of bridges into irreducible bridges and its renewal law, including the local renewal mass bound \cite[Theorem 3.2]{renewal} (re-proved for even lengths as Lemma~\ref{lower}); the local geometry at turns \cite[Lemmas 5.9 and 6.3]{renewal}; the block estimates at several turns \cite[Propositions 5.10, 5.12 and 5.13]{renewal}, \cite[pp.~51--54]{mass}; and the cancellation of tail weights in the thermal (length-discounted) ensemble \cite[Section 6]{renewal}, with its denominator built from a bridge between two terminal remainders \cite[Lemma 6.2]{renewal}. For uniform walks of a fixed length, the introduction of \cite{renewal} notes that ``there is no comparable exact cancellation at each length''; its endpoint laws are obtained by averaging over nearby lengths and therefore hold on a set of lengths of density one \cite[Theorem 8.2]{renewal}.
+
+The new ingredients here are: (i) a cut at both global extrema in a lattice normal, so that the central bridge keeps a macroscopic height and both exterior pieces end in terminal tails (Section~3); (ii) a comparison at the exact lengths $N$ and $N+1$, inequality \eqref{den}, in which the denominator is built from the same two terminal tails as the extremal-cut numerator, so that the tail weights cancel at each length; and (iii) the joint length--height atom estimate, Lemma~\ref{atom}, applied to a reserved block of increments together with the two turn charges (Lemma~\ref{blocks}). The paper thereby completes the last step in removing the density-one restriction from the endpoint law of \cite{renewal}. The upper diameter bound and the lower span bound used here are also derived from \eqref{finiteb} (Sections~\ref{upper} and \ref{slow}), adapting constructions of \cite{renewal,mass} as indicated there.
+
+\subsection{Inputs}
+Write $Y$ for projection on a fixed lattice normal in row units. A port is the midpoint of a bond crossing a row boundary. A strict bridge goes from a fixed bottom port to any top port with all its vertices strictly between the two lines. Its height is their positive integral separation. Cutting at all interior row boundaries crossed just once (renewal lines) decomposes a bridge uniquely into irreducible bridges. We count vertices, so the plane walk has length $N=n+1$. Ports contribute no length. Weight a path of vertex length $l$ by $\rho^l$, where $\rho=(2+\sqrt2)^{-1/2}$. Weights multiply under concatenation at ports.
+
+
+Theorem~\ref{main} is first proved under the following assertions from \cite{renewal,mass}. They are not external inputs to Theorem~\ref{thmA}: Theorem~\ref{transferred} below derives all of them from a single set of finite estimates, \eqref{finiteb}.
+\begin{enumerate}
+\item[(I)] Weights of irreducibles sum to one, giving a probability $p$. For the height $H$ and length $L$ of a sample,
+\[
+ \E_p(1-e^{-uH})\asymp u^\be,\quad
+ \E_p(1-e^{-uL})\asymp u^\al,\quad
+ \be=3/4,\quad\al=9/16,\quad u\downarrow0.
+\]
+These are \cite[Propositions 2.2 and 2.4]{renewal}.
+\item[(II)] Start two independent lists of $k$ irreducibles at adjacent ports on a common line. The probability that the lists can be extended to two disjoint strict bridges of equal height, keeping all sampled pieces as initial renewal pieces, is $O_\e((1+k)^{-1+\e})$ for every $\e>0$. See \cite[Lemma 5.4]{renewal}.
+\item[(III)] For every $\dd>0$, apart from probability $O_{\dd}(N^{-1})$, the span in the chosen normal is at least $N^{3/4-\dd}$. See \cite[Corollary 1.2]{mass}, reducing the slack to absorb constants.
+\end{enumerate}
+
+\begin{theorem}\label{main}
+Under (I) and (II) alone, writing $S_Y$ for the full span in the chosen normal, for every $\e>0$, interval $J$ of width $r\ge0$ and $1\le s\le N$ one has
+\[
+ \Prob_n\{Y(\omega_n)-Y(\omega_0)\in J,\ S_Y\ge s\}
+ \le C_\e N^{7/16+\e}s^{-3/4}(1+r)^{1/6}.
+\]
+Assume additionally (III). For every $\e>0$, uniformly in intervals $J$ of width $r\ge0$,
+\[
+ \Prob_n\{Y(\omega_n)-Y(\omega_0)\in J\}
+ \le C_\e N^{-1/8+\e}(1+r)^{1/6}.
+\]
+Consequently for every $\gamma>0$, the Euclidean endpoint distance belongs to
+$[n^{3/4-\gamma},n^{3/4+\gamma}]$ with probability tending to one along all integers.
+\end{theorem}
+For the consequence take $0<\gamma<1/4$, $r=O(n^{3/4-\gamma})$, $\e<\gamma/6$ and use Lemma~\ref{fast} below for the upper tail. The conclusion for larger $\gamma$ follows by inclusion.
+
+
+\section{Two renewal estimates}
+
+For $Z=H,L$ with exponent $\sigma=\be,\al$, respectively, (I) implies
+\[
+ \Prob(Z>T)\le C T^{-\sigma},\quad
+ \E(Z\wedge T)\le C T^{1-\sigma},\quad
+ \Prob(bT\le Z\le T)\ge b' T^{-\sigma}
+\]
+for fixed $b,b'>0$ and large $T$. The first two follow by comparison with $1-e^{-Z/T}$. In the lower estimate for $\E(1-e^{-Z/(aT)})$ take $a$ small to absorb $Z>T$ and then $b$ small to absorb $Z<bT$. In particular a sum of $k$ independent copies exceeds $T$ with probability at most $CkT^{-\sigma}$.
+
+\begin{lemma}\label{atom}
+For $k\ge1$ independent increments, any prescribed total length and any height interval of width $r$ have joint probability at most
+\[
+ C k^{-16/9}\min\{1,(1+r)k^{-4/3}\}.
+\]
+\end{lemma}
+\begin{proof}
+Write $\phi(u,v)=\E e^{i(uH+vL)}$. Near the origin
+\[
+ 1-|\phi(u,v)|^2\ge c_0(|u|^\be+|v|^\al).
+\]
+To see this, symmetrize with an independent copy fixed at one bounded atom. If $|v|^\al\ge A|u|^\be$ with $A$ a sufficiently large constant, take $L\in[b/|v|,1/|v|]$ and discard $H>b/(4|u|)$. At most half the shell lower bound is lost. Otherwise take $H\in[ba/|u|,a/|u|]$ and discard $L>ba/(4|v|)$. The relative loss is $O(A a^{\be-\al})$, hence at most half for fixed small $a$. Ignore the corresponding discard if a denominator vanishes. The remaining absolute phase difference is bounded below by a positive constant and above by $\pi$ for sufficiently small frequencies, proving the estimate.
+
+
+The modulus-one set is a closed subgroup of the frequency torus, isolated at zero and thus finite. At each of its points the modulus is a translate of that at zero. Fourier inversion gives $O(k^{-1/\al-1/\be})$ for each joint atom and the same argument at $u=0$ gives $O(k^{-1/\al})$ for a length atom. Taking the better estimate proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lower}
+The critical mass $u_l$ of strict bridges of length $l$, over all heights from one port, is at least $c l^{-7/16}$ for every sufficiently large even $l$.
+\end{lemma}
+\begin{proof}
+The honeycomb is bipartite, and the first and last vertices have opposite types. Thus $X=L/2$ is integral, with atoms at 1 and 2 by one-row zigzags. Write $S_k$ for the sum of $k$ independent copies of $X$. For $aT^\al\le k\le 2aT^\al$ one has $\Prob(bT\le S_k\le T)\ge1/2$ by first taking $a$ small for the upper tail, then $b$ small for the lower tail, which is at most $e\exp(-ck(bT)^{-\al})$. Let $f_T(j)$ be the sum of $\Prob(S_k=j)$ over these $k$. The only modulus-one frequency is zero. Fourier inversion as above, with the additional factor $|1-e^{iv}|\le |v|$, gives
+\[
+ \sup_j |f_T(j+1)-f_T(j)|\le C T^{\al-2}.
+\]
+Some $x_T\in[bT,T]$ has $f_T(x_T)\ge c T^{\al-1}$ by averaging. Hence on an interval of fixed half-width $dT$ about it the same lower bound holds with half the constant.
+
+
+Set $l=2q$, $T=q/B$ with $B$ a large fixed constant. Let $m$ be the nearest integer to $q/x_T$, so $B/2\le m\le 2B/b$ and $|q/m-x_T|\le dT/2$. For the first $m-1$ arguments of the convolution choose integers within $dT/(3m)$ of $q/m$, leaving the last one determined inside the good interval. Then
+\[
+ f_T^{*m}(q)\ge c_m T^{m\al-1}.
+\]
+Expanding by the number of increments, each total count occurs at most $C_m T^{(m-1)\al}$ times since the first $m-1$ counts determine the last one. The unique decomposition gives $u_{2q}=\sum_k\Prob(S_k=q)$, proving the claim.
+\end{proof}
+
+\section{Dissection and a matching lower bound}
+
+Let $Z_N$ count oriented plane walks of $N$ vertices with weights $\rho^N$, up to lattice translations only. This includes two starting types with equal counts by a half-turn. For an upper bound on the probability from a specified type we can count both, paying at most a factor two. The exceptional events in (III) are invariant under a half-turn.
+
+Choose lattice generators $u,v$ of the same length meeting at $60^\circ$, with $Y(u)=0$ and $Y(v)=1$. Write $P_{ij}=iu+jv$ and $R_{ij}=P_{ij}+(u+v)/3$, with $P_{ij}$ adjacent to $R_{ij},R_{i-1,j},R_{i,j-1}$. Row boundaries have heights $j-1/3$ and cross bonds at ports. An end starts at a prescribed port and visits at least one vertex, all strictly above this boundary. It is terminal if no higher row boundary is crossed exactly once. Denote the mass of terminal ends with $a$ vertices by $U_a$. Downward ends have the same masses by rotation.
+
+It suffices to treat $s\ge N^{7/12}$ since at smaller spans the bound is trivial. Put
+\[
+ Q_N=\sum_{\substack{a,b\ge1\\ a+b\le N-\sqrt N}} U_a U_b .
+\]
+For each pair choose $l$ even among $N-a-b,N+1-a-b$. Concatenate a reversed downward terminal end, any strict bridge of length $l$, and an upward terminal end. Their open slabs are disjoint. The joining lines are the lowest and highest row boundaries crossed exactly once, so we recover both cuts and all three pieces, even when varying $a,b$; cf.\ \cite[Lemma 6.2]{renewal}. By Lemma~\ref{lower} and truncation at the last vertex,
+\begin{equation}\label{den}
+ c N^{-7/16}Q_N\le Z_N+Z_{N+1}\le (1+3\rho)Z_N .
+\end{equation}
+
+For the upper bound work on $S_Y\ge s$. Select a global minimum and maximum of $Y$, using an endpoint whenever possible and resolving remaining ties deterministically. Reverse the walk if necessary to put the minimum first, retaining a sign record. The part between these vertices has at least $c s$ vertices since steps have bounded length.
+
+We detail the local conversion at the two extrema, following the one-turn construction of \cite[Lemma 6.3]{renewal}. Read both arms away from an internal minimum. This vertex must be of type $P$, say $P_{00}$, since an $R$ has only one ascending bond. The arm through $R_{-1,0}$ keeps $P_{00}$. On the arm through $R_{00}$ replace its starting vertex by $P_{10}$ if vacant. If occupied, $P_{10}$ must be internal by endpoint priority and use both ascending bonds. Consequently this arm begins $P_{00},R_{00},P_{10},R_{10}$ and we simply start it at $P_{10}$. Attach ports immediately below $P_{00}$ and $P_{10}$. They are adjacent and the arms are disjoint.
+
+
+At a minimum which is an endpoint of type $P$, attach its port below. At one of type $R$, drop that vertex, starting at the midpoint of its ascending bond. No internal vertex can be an $R$ at this height. If the other endpoint is tied there, also drop that endpoint (leaving its neighbor as endpoint). All remaining vertices now lie strictly above the lower line. Perform the upside-down construction at the maximum. The two zones are disjoint for large $N$.
+
+This gives a strict central bridge $B_2$ and up to two exterior ends, one read upwards from the bottom and one downwards from the top. Split each existing end at the last boundary in its outward direction crossed exactly once beyond its initial line. Its initial part is a bridge $B_i$ ($i=1,3$) and the remainder is terminal. If no such boundary exists, take an empty bridge with the whole end terminal. For an absent exterior take an empty bridge and a dummy one-vertex terminal end, costing only a constant. Every nonempty exterior bridge and the central bridge, read from their common turn, start at adjacent ports and are disjoint. The two exterior bridges need not be compared to each other.
+
+Record which attachments were used, the order of the neighboring ports, the original orientation, and the bounded changes at the extrema. There are boundedly many records. Given the pieces up to translation and such a record, the central bridge fixes both turning locations up to one common translation. The neighbors and the terminal ends then have prescribed positions, and the deleted local pieces can be restored with bounded multiplicity. Writing $H_i,L_i$ for bridge heights and lengths (zero if empty), and $D_1,D_3$ for outward displacements of the terminal ends, of lengths $a,b$, we have
+\begin{align*}
+ L_1+L_2+L_3+a+b &= N+O(1),\\
+ \pm(Y(\omega_n)-Y(\omega_0))&=H_2-H_1-H_3-D_1-D_3+O(1),\\
+ H_2 &\ge s/2,\qquad L_2\ge c s.
+\end{align*}
+In particular $a+b\le N-\sqrt N$ for large $N$. Once the terminal ends and record are fixed, the sum of bridge lengths is specified up to boundedly many values, and the signed sum of heights lies in an interval of width at most $r+C$.
+
+
+\section{Two turns and a simultaneous local estimate}
+
+We adapt the block argument of \cite[Proposition 5.10]{renewal}, giving the details because the length and height tests must use the same free increments. Group each nonempty bridge by height $H_i\in[R_i,2R_i)$ and number of irreducibles $m_i\in[k_i,2k_i)$, on dyadic scales. Put
+\[
+ K_i=R_i^\be,\qquad \kappa_i=\min(k_i,K_i),\qquad M=\max_i\kappa_i,
+\]
+setting $K_i=\kappa_i=1$ for an empty bridge. For a turn $e=ij$ write $s_e=\min(\kappa_i,\kappa_j)$.
+
+\begin{lemma}\label{blocks}
+In any fixed bins, the critical mass of triples obeying the turn conditions, a specified total length and a signed height sum in an interval of width $r+C$ is at most
+\[
+ C_\zeta N^\zeta
+ \frac{\prod_{i=1}^3(\kappa_i^2/K_i)}{s_{12}s_{23}}
+ M^{-16/9}\min\{1,(1+r)M^{-4/3}\}
+\]
+for every $\zeta>0$, when all lengths are at most $2N$.
+\end{lemma}
+\begin{proof}
+Fix the three actual counts. We may sample independent lists with law $p$, since (I) gives exactly the desired weights. A reversed list read from above and turned upside down also consists of independent samples with law $p$, by the weight-preserving bijection on irreducibles given by reversal and half-turn followed by reanchoring. This observation will only be used on disjoint groups of coordinates.
+
+
+\paragraph{Short prefixes.}
+Take $\eta>0$ small, with $N$ sufficiently large depending on $\eta$. At a turn between two nonempty bridges put $d_e=\min(R_i,R_j)$. Skip turns with a bounded $d_e$ (depending on $\eta$), an empty bridge or an incident count below 64. This costs a bounded factor as $s_e$ is bounded in those cases.
+
+Use more than $3/\eta$ consecutive threshold gaps of size at least $c_\eta d_e$, with all thresholds strictly between 0 and $d_e/20$. For each of the two lists, read from this turn, record the index at which cumulative height first reaches each threshold. On some gap both ratios of upper to lower index are at most $N^\eta$, since the product over gaps and both lists telescopes to at most $(2N)^2$. Bin the two lower indices dyadically, and let $c_e$ denote the smaller bin base. We take a union bound over the gap and bins, fixing these labels before computing probabilities.
+
+Use the first $t_e=\lfloor N^{-2\eta}c_e\rfloor$ coordinates on each side. Their heights sum on each side to less than the lower threshold. Their paired prefixes admit disjoint extensions: stop the original two bridges at first hitting an integer line strictly above the upper threshold but below $d_e$. This does not change any of the prefix renewal pieces. Thus by (II) the cost is at most
+\[
+ C_\eta(1+t_e)^{-1+\eta}\le C_\eta N^{3\eta}/c_e .
+\]
+If $c_e\ge N^{-4\eta}s_e$ this already gives $C_\eta N^{7\eta}/s_e$.
+
+
+Otherwise on a list attaining the smaller bin base take the extra group of coordinates from $t_e+1$ through $\lceil 2N^\eta c_e\rceil$. This group reaches beyond the upper index, so its height is at least $c_\eta d_e$ (renaming a constant). Its size is $O(N^\eta c_e)=O(N^{-3\eta} k_i)$ on that list. The truncated first moment thus gives a probability bound
+\[
+ C_\eta N^\eta c_e/d_e^\be\le C_\eta N^\eta c_e/s_e .
+\]
+This also gives the desired turn factor when multiplied by the short-prefix bound. All coordinates used so far from either end are a vanishing fraction of their list. In particular the two ends of the central list are charged on disjoint sets. For fixed labels the block positions are deterministic. We retain only the events described on these blocks and drop the actual index restrictions.
+
+\paragraph{Height costs.}
+On each list of count at least 64, after removing the short prefixes, at least $R_i/2$ height remains. Split the coordinates outside both the short prefixes and the extra groups into eight nearly equal blocks of size comparable to $k_i$. Among these and at most two extra groups, one must contribute at least $R_i/20$. Take a finite union over the witness. If it is one of the eight, the truncated moment gives the bound $C\min(1,k_i/K_i)$. If it is an extra group, replace the probability bound on that group by
+\[
+ C N^\eta c_e/K_i\le C N^\eta(c_e/s_e)\min(1,k_i/K_i),
+\]
+since $s_e\le \kappa_i$. Thus we still get the height factor without charging any coordinates twice.
+
+
+On a different one of the eight blocks the height must be at most $2R_i$. Using the Laplace transform at $1/R_i$ yields a factor $C\exp(-c k_i/K_i)$. For a bounded count below 64 we use the entire list for the lower height constraint, absorbing the damping factor in the constant. No turn at such a list was charged.
+
+\paragraph{The two simultaneous tests.}
+If $M\ge64$, at a list with $\kappa_i=M$ reserve a further unused block of size comparable to $k_i$. Conditioning on all other coordinates, its length is fixed and its height is in an interval of width $r+C$, since its height has coefficient $1$ or $-1$. Lemma~\ref{atom} supplies the last two factors in the claim, since $k_i\ge M$. For $M<64$ they may be inserted by increasing the constant. No disjointness requirement involving a reserved block is retained.
+
+Finally summing over each $m_i$ costs at most $k_i$ and
+\[
+ k_i\min(1,k_i/K_i)e^{-c k_i/K_i}\le C\kappa_i^2/K_i .
+\]
+There are only logarithmically many choices per index bin. Thus the product of the two losses $N^{7\eta}$ and all bin and label counts is $O_\zeta(N^\zeta)$ by taking $\eta$ small enough. This proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Using $\kappa_i\le K_i$ on the two exterior bridges we obtain
+\[
+ \frac{\prod_i(\kappa_i^2/K_i)}{s_{12}s_{23}}
+ \le \frac{\max(\kappa_1,\kappa_2)\max(\kappa_2,\kappa_3)}{K_2}
+ \le \frac{M^2}{K_2}.
+\]
+Now $M^{2/9}\min(1,(1+r)M^{-4/3})\le(1+r)^{1/6}$ by splitting at $M=(1+r)^{3/4}$. Also $K_2\ge c s^{3/4}$. Summing Lemma~\ref{blocks} over the logarithmic bins, the bounded records and the two terminal ends therefore bounds the mass of the event on walks with $S_Y\ge s$ by
+\[
+ C_{\zeta} s^{-3/4}N^{2\zeta}(1+r)^{1/6} Q_N .
+\]
+The length changes, including dummy ends, change weights by at most a fixed factor. Divide by \eqref{den}, count both starting types and take $2\zeta<\e$ to obtain the first estimate. With (III), take $s=N^{3/4-\dd}$, add the exceptional probability and take $3\dd/4+2\zeta<\e$ to obtain the second estimate.
+\end{proof}
+
+\paragraph{Scope.}
+For the Euclidean exponent conclusion it suffices to replace (III) by a lower diameter bound with failure probability $o(1)$. Indeed, one of the three lattice normals realizes at least a fixed fraction of the diameter in span. Apply the first bound to each normal with $s=c N^{3/4-\dd}$ and $r=Cn^{3/4-\gamma}$, choosing $\e+3\dd/4<\gamma/6$, and sum. No bound for subwalks is required. The dissection and the matching comparison do not rely on a typical-length law. The remaining sections derive (I)--(III) from \eqref{finiteb}.
+
+
+\input{fast}
+\input{finite}
+\input{probes}
+\input{slow}
+\input{geom}
+\input{ordered}
+\begin{theorem}\label{transferred}
+Assume the three finite bridge estimates \eqref{finiteb}. Then all conclusions of Theorem~\ref{main} hold.
+\end{theorem}
+\begin{proof}
+Sections~\ref{geometry} and \ref{derive} give \eqref{ordered}. Lemmas~\ref{finiteI} and \ref{probe} give (I) and (II). Section~\ref{slow} gives (III) by taking its exponent slack sufficiently small and applying the estimate to the full path. Section~\ref{upper} supplies the diameter upper bound. None of these reductions uses any endpoint estimate for unrestricted walks.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thmA}]
+By \cite[Theorem 1.1]{uniform} the estimates \eqref{finiteb} hold. Theorem~\ref{transferred} then gives all conclusions of Theorem~\ref{main}, the last of which is Theorem~\ref{thmA}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{corB}]
+Fix $p>0$ and $0<\gamma<1/4$; the inputs (I)--(III) hold by the previous proof. By Theorem~\ref{thmA}, $\Prob_n\{R_n\ge n^{3/4-\gamma}\}\ge1/2$ for large $n$, so $\E_n[R_n^p]\ge \frac12 n^{p(3/4-\gamma)}$.
+
+For the upper bound, $R_n\le n$ and $R_n$ is at most the diameter of $\omega$. Put $N=n+1$; for large $n$ one has $n^{3/4+\gamma}\ge N^{3/4+\gamma/2}$. By Lemma~\ref{fast} with $\gamma/2$, plane walks of $N$ vertices with diameter at least $N^{3/4+\gamma/2}$ have critical mass at most $C_\gamma\exp(-N^{\gamma/6})$. As in Section~3, the probability of an event from a specified starting type is at most twice its mass divided by $Z_N$. Since $Q_N\ge U_1^2\ge\rho^2$, \eqref{den} gives $Z_N\ge cN^{-7/16}$ for large $N$. Hence
+\[
+ \Prob_n\{R_n>n^{3/4+\gamma}\}\le C_\gamma N^{7/16}\exp(-N^{\gamma/6}),
+\]
+and
+\[
+ \E_n[R_n^p]\le n^{p(3/4+\gamma)}+n^p C_\gamma N^{7/16}\exp(-N^{\gamma/6})\le 2n^{p(3/4+\gamma)}
+\]
+for large $n$. As $\gamma$ is arbitrary, $\log\E_n[R_n^p]/\log n\to3p/4$.
+\end{proof}
+
+\section*{AI-use statement and contributions}
+The research was directed by the human author, who selected the problem, designed the research process and its acceptance standards, and made the strategic decisions. The mathematics was produced by AI systems, as follows.
+\begin{itemize}
+\item \textbf{GPT (OpenAI)} wrote the full text of the conditional manuscript, that is, Sections 1--9 (Theorem~\ref{main} through Theorem~\ref{transferred}) apart from the abstract, Theorem~\ref{thmA}, Corollary~\ref{corB} and the credit section, together with the computational checks.
+\item \textbf{Claude (Anthropic; Opus 5.5)} led the final verification round, carried out one of the two section-by-section reviews of the proof of \cite[Theorem 1.1]{uniform}, a review of the conditional manuscript and a check that the constructions adapted from \cite{renewal,mass} are self-contained here, wrote the supplementary arguments of Appendix~B, and prepared this release (Theorem~\ref{thmA}, Corollary~\ref{corB} and the credit section).
+\item \textbf{GPT-6.3 Astra (OpenAI)} carried out the other section-by-section review of the proof of \cite[Theorem 1.1]{uniform}, a second review of the conditional manuscript and of the adapted constructions, and the review of Appendix~B.
+\item \textbf{Gemini 4 Neon (Google)} checked that the problem was open before the work started, and carried out the final check of the result, including a search for prior work.
+\end{itemize}
+We thank the authors of the OpenAI preprints \cite{renewal,mass,uniform}, whose results and constructions are the basis of the argument.
+
+\begin{thebibliography}{99}
+\bibitem{renewal}
+OpenAI, \href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Renewal-and-changes-of-law-for-critical-honeycomb-walks-September-26-2026/main.pdf}{\emph{Renewal and changes of law for critical honeycomb walks}}, 26 September 2026.
+\bibitem{mass}
+OpenAI, \href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Mass-and-covering-exponents-for-fixed-length-honeycomb-walks-September-26-2026/main.pdf}{\emph{Mass and covering exponents for fixed-length honeycomb walks}}, 26 September 2026.
+\bibitem{uniform}
+OpenAI, \href{https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Uniform-marked-polygon-estimates-and-sharp-finite-bridge-moments-September-26-2026/main.pdf}{\emph{Uniform marked-polygon estimates and sharp finite bridge moments}}, 26 September 2026.
+\bibitem{dcs}
+H.~Duminil-Copin and S.~Smirnov, \href{https://arxiv.org/abs/1007.0575}{The connective constant of the honeycomb lattice equals $\sqrt{2+\sqrt2}$}, Ann.\ of Math.\ (2) \textbf{175} (2012), 1653--1665; arXiv:1007.0575.
+\bibitem{lsw}
+G.~F. Lawler, O.~Schramm and W.~Werner, On the scaling limit of planar self-avoiding walk, in \emph{Fractal Geometry and Applications: a Jubilee of Beno\^{\i}t Mandelbrot, Part 2}, Proc.\ Sympos.\ Pure Math.\ \textbf{72}, Amer.\ Math.\ Soc., 2004, 339--364.
+\bibitem{nienhuis}
+B.~Nienhuis, Exact critical point and critical exponents of $O(n)$ models in two dimensions, Phys.\ Rev.\ Lett.\ \textbf{49} (1982), 1062--1065.
+\end{thebibliography}
+\noindent All OpenAI sources refer to \texttt{openai/math} at revision\\
+\texttt{4eaee87548250b2682affda7d05d947c05554bae}.
+\appendix
+\setcounter{section}{1}
+\section{\texorpdfstring{Remarks on the proof of \cite[Theorem 1.1]{uniform}}{Remarks on the proof of [uniform, Theorem 1.1]}}\label{appB}
+\pending{This appendix will contain the supplementary arguments for steps of the proof of \cite[Theorem 1.1]{uniform} that are abbreviated there, and notes on four places where the extracted text differs from the typeset original. To be transcribed from the final version (v2) of the internal supplement.}
+\end{document}

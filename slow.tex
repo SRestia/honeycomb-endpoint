@@ -1,0 +1,140 @@
+\section{Multiscale stopping for slow walks}\label{slow}
+
+This section is conditional on (I), (II) and the ordered-probe estimates \eqref{ordered}. We do not use the full-box susceptibility estimate of \cite{mass}. Instead we allow exterior masses $\exp(N^{o(1)})$ as in Section~\ref{upper}. This requires polynomially many marks. Only the strip upper bound enters the proof. It follows already from (I). Indeed for $m\ge2$ independent height increments with sum $h$ one half of the list must sum to at least $h/2$, at cost $C\min(1,mh^{-\be})$, and the other half must match an atom costing $Cm^{-1/\be}$. Summing below and above $m=h^\be$ gives $O(h^{\be-1})$ since $\be>1/2$. For $m=1$ use the height tail directly. The new stopping rule uses the first overfull dyadic frontier to keep the number of changes of scale proportional to the number of marks.
+
+Fix $d=4/3$, take a small $\e>0$, and write $s$ for the span in one normal measured in lattice bands. We prove that outside a set of critical mass at most $\exp(-N^c)$ for some $c>0$, every vertex subpath $\sigma$ of the $N$-vertex walk satisfies
+\[
+ |\sigma|\le N^{3\e}(1+s(\sigma))^d.
+\]
+Lengths between cuts count half-edges as halves, so lengths add exactly. For any slab piece of span $h$, a cut at a line chosen uniformly in its middle third gives three chronological slab pieces of spans $u,v,w$, where $h=u-v+w$, $v\le\min(u,w)$ and $u,w\ge h/3-O(1)$. If crossed once use the port and an empty retreat. Otherwise use the minimum after the first hit and the maximum before this minimum, as in \cite[Lemma 7.2]{mass}. Reflect the description for a downward piece. Fresh choices are independent, conditional on the path. Given the final cuts, the line must lie in the retreat, or equal the single port line. Thus the probability of these records is at most the product of $C(1+v)/(1+h)$ over all expansions, even when the descendants are chosen adaptively. In a partial tree we simply omit the tests below its leaves.
+
+For leaf spans $h_1,\ldots,h_m$ put $K(h)=(1+h)^\be$. The baseline factor in the chain estimate is
+\[
+ \mathcal B=\frac{\prod_i K(h_i)}
+ {\prod_{i<m}\min(K(h_i),K(h_{i+1}))}.
+\]
+On expanding one leaf, the two new internal denominators are $K(v)^2$. Exterior denominator ratios are bounded by $K(h)/K(u)$ and $K(h)/K(w)$. Hence the change in $\mathcal B$ is at most $K(h)/K(v)$, which is paid by the line-choice bound above. For $k$ expansions the product of the line-choice probabilities is therefore at most $C^kK(s)/\mathcal B$. This bound depends only on the leaf scales up to a constant per leaf. In particular we can apply it before dropping any restrictions on the intervening shapes. Dyadic scale proxies in place of $1+h_i$ change the estimate by a constant per leaf.
+
+\paragraph{Excluding thin excursions.}
+Choose $0<a<\e/1000$. Outside an exceptional set of mass $\le\exp(-N^c)$ there is no subarc with span at most $N^{\e/20}$ and length greater than $N^\e$. Indeed the lattice area bound forces span $\gtrsim N^{19\e/20}$ in some oblique normal. Cut out an intervening slab piece in that direction and split both forward children recursively through $\lfloor a\log_2 N\rfloor$ levels. There are $b\asymp N^a$ forward leaves, each of span at least $N^{9\e/10}$, interleaved with $b-1$ retreats. Any port changes are bounded. The two exterior pieces cost $\exp(N^{o(1)})$ together, as do all placements.
+
+Apply \eqref{chain}, testing every turn except at bounded spans, at which the omitted costs are bounded. With $x_i=\kappa_i/K_i$ its product, before the small power loss, is bounded by
+$\mathcal B \prod_{i<m}\max(x_i,x_{i+1})$
+up to constants per leaf. This follows by canceling the minima to obtain $\kappa_1\kappa_m\prod_{i<m}\max(\kappa_i,\kappa_{i+1})/\prod_i K_i$. If fewer than $b/4$ leaves have $\kappa_i\ge N^{\e/3}$, a positive fraction of the links have two smaller counts. Even a tiny retreat with $x_i=1$ might spoil this argument, so on each such link use the sharper factor
+\[
+ \frac{\max(\kappa_i,\kappa_{i+1})}{\max(K_i,K_{i+1})}
+ \le C N^{\e/3-(9\e/10)\be},
+\]
+since one end is forward. Otherwise reserve a batch of $\gtrsim k_i$ slots in each large-count leaf. Its projected displacement in the original normal must lie in an interval of width $O(1+N^{\e/20})$, uniformly in the other slots. The probability is $O((1+N^{\e/20})k_i^{-1/2})$. Indeed there are two fixed atoms with different projections, by reflected one-band zigzags. Condition on which slots hit this pair and on all other values, use binomial concentration for the number of hits, then the binomial atom bound. These gains multiply. Either case absorbs the $N^{O(\xi)b}$ cost for sufficiently small $\xi$ and proves the claim after averaging over the trials. This also covers subarcs cut at ports by bounded trimming.
+
+\paragraph{The dyadic frontiers.}
+Call a slab piece long when its length exceeds $N^\e(1+h)^d$. Use
+\[
+ J=\lceil 4a\log_2 N\rceil,\quad p_j=\lceil N^a2^j\rceil
+ \ (1\le j\le J),\qquad D=\lceil N^{7a}\rceil .
+\]
+For every long root subarc of span $s>N^{\e/20}$, grow the ternary tree, expanding only long pieces of span $\ge s2^{-J}$, and stop at depth $D$. Stop also at any node of span $\le N^{\e/20}$, necessarily short if there is no thin excursion. At scale $j$ consider \emph{all} antichains of long nonroot nodes whose parents have span at least $s2^{-j}$. These include the usual first-crossing frontier, as well as antichains formed while still above the cutoff. If there is a chain of $D$ expansions retain one such spine with all unused children as leaves. Otherwise at the first $j$ admitting such an antichain of size $p_j$, retain the minimal subtree to $p=p_j$ of its members, keeping all unused children as leaves and marking the chosen $p$ leaves. A spine has $p=0$. Write $k$ for the number of retained expansions. Then $k=D$ on a spine and $k\le pD$ otherwise.
+
+If neither witness occurs for any root, and there is no thin excursion, every slab piece has length at most $N^{2\e}(1+s)^d$. Indeed argue by induction on the span in thirds of a band. All nonroot expanded nodes at any depth form an admissible antichain at scale $J$, so there are at most $1+Dp_J$ expansions. Every terminal long leaf has span below $s2^{-J}$ and there are fewer than $p_J$ of them by the same antichain condition. For $s>N^{\e/20}$ the inductive bound divided by $N^{2\e}(1+s)^d$ is at most
+\[
+ (4+3Dp_J)N^{-\e}+p_J\left(\frac{1+s2^{-J}}{1+s}\right)^d=o(1).
+\]
+Here $Dp_J=O(N^{12a})$ and $p_J2^{-dJ}=O(N^{-a/3})$. This proves the induction.
+
+\paragraph{Counting changes of scale.}
+Let $B=p+1$ for a marked witness and $B=J+1$ for a spine. In either case there are $O(B)$ branching or terminal expansions. A unary expansion has just one child continuing towards a retained expansion or mark. Split the unary paths according to the dyadic band of parent span below $s$, using bands $[s2^{-l-1},s2^{-l})$ and including the top endpoint. This gives $O(B)$ groups. Indeed for a marked witness, all expanded spans are $\ge s2^{-j}$. For $1\le l<j$ the first entrances below $s2^{-l}$ among the expanded or marked long nodes of the retained tree, excluding unused siblings, are an admissible antichain at $l$ and so number less than $p_l$. The sum over $l<j$ is $O(p_j)$. An entrance traversing several bands can only increase this upper bound. A spine crosses at most $J$ boundaries.
+
+Except for $O(B)$ expansions the two siblings of a continuing child have spans comparable within fixed absolute factors to that of their parent. In fact write $h'$ for the continuing span. If $h-h'<h/10$ then both siblings have span at least $h/5$ by the middle-third rule and $h=u-v+w$, and their spans differ by at most $h-h'$. Otherwise the expansion spends at least a fixed fraction of the total available drop within its band, so there are only boundedly many per group. Consequently, apart from $O(B)$ exceptional leaves and adjacencies, every leaf lies in such a sibling pair and adjacent leaves have comparable scales. For this last assertion, the two chronological lists emitted to the left and right of the continuing path in one group are each consecutive in the final leaf order. Branches, terminal cuts and changes of band create only $O(B)$ list boundaries. Leaves with bounded spans occur only among the exceptions.
+
+\paragraph{Witness estimate.}
+Put $W=\min(1+k/B,\log N)$ and $\Lambda=1+\log\log N$. For some absolute $b>0$ the total mass times trial probability of the witnesses with given $p,k$ is at most
+\begin{equation}\label{wit}
+ \exp(N^{o(1)})\,N^{-\al\e p}
+ (\log N)^{C B}\big[C\Lambda^C W^{-b}\big]^k .
+\end{equation}
+We give details of the uniformity needed when $p$ grows. The local argument follows \cite[Lemma 8.4]{mass}, with fixed comparable-scale constants throughout. The root location, its exterior pieces, and $K(s)$ are included in the first factor. Ordered tree shapes, continuation labels, marks and recoding choices cost $C^k$. For ordinary siblings use their parent band as the scale $r_i$, so $1+h_i\asymp r_i$ with fixed constants. Along each unary path the band labels are monotone, hence can be specified by initial labels and band changes at cost $C^k(1+\log N)^{O(B)}$ by the preceding count. Other leaves take dyadic scales at this same total cost. Call adjacencies at list breaks or touching exceptions or marks rough. All other turns are ordinary. The number of rough turns is $O(B)$, and every site of an ordinary turn has scale at least a fixed multiple of $N^{\e/20}2^{-J}$.
+
+Use the renewal-occurrence measure on finite irreducible strings, giving weight $\rho^L$ at length $L$ including the empty string at length zero. Its height-$j$ mass is $B_j$. On each leaf of sufficiently large scale $r_i$ inspect the initial and reversed terminal strings through their first renewals at depth at least
+\[
+ q_i=\max(1,\lfloor c_q r_i W^{-\theta}\rfloor),\qquad 0<\theta<1/200 .
+\]
+The constants below are chosen so that $c_q$ is small compared with each fixed comparison and clearance constant. For bounded scales use no probes, absorb all incident turn costs into constants and sum by the bounded height mass. The stopped strings either are disjoint leaving a free middle, type M, or share one jump, type Z. Both Z ends are bad. In general an end is bad when its stop lands beyond $c' r_i$ for a small fixed $c'$ much larger than $c_q$, chosen so that at an ordinary turn good stops are within the disjoint first-hit portions. A bad end has a prefix with birth depth plus one in a dyad $f\le C q_i$ followed by a jump of height comparable to $r_i$.
+
+A free middle costs $Cr_i^\be$. A distinct bad jump costs $Cr_i^{-\be}$ by the height tail, and its pre-jump prefix costs $Cf^\be$. A good string has probability at most one. Thus a baseline $r_i^\be$ per leaf with extra cost $(f/r_i)^\be$ at each bad end covers both types. On Z the identity
+$r_i^\be(f_1/r_i)^\be(f_2/r_i)^\be=f_1^\be f_2^\be r_i^{-\be}$ counts its jump only once.
+
+\paragraph{A short return estimate.}
+We give a direct proof of the auxiliary estimate \cite[(32)]{mass} from the first inequality of \eqref{ordered} and (I). It avoids paired probes in this step. Write $r\ge2$. Under $p$, a jump of height $J\in[r,2r)$ that returns to depth at most $r u$ after reaching depth $c_0r$, for any fixed small $c_0>0$ and $1/r\le u<c_0/2$, has total mass
+\begin{equation}\label{return}
+ \le C r^{-\be}(1+\log r)^C u^{1-\be}.
+\end{equation}
+Taking $u=(1+\log r)^{-D_*}$ with $D_*$ sufficiently large gives any desired logarithmic gain.
+
+Cut at the last minimum $y$ after first reaching a line at $\lfloor c_0r\rfloor$ and at a maximum $z$ before this minimum. The rising, falling and rising pieces $A,T,C$ have spans $z,z-y,J-y$, all comparable to $r$. Use dyadic $a,b$ for $(1+y)/r,(1+J-z)/r$. After recoding, their heights satisfy $|H_A-H_T|\le C ar$ and $|H_C-H_T|\le C br$. The first jump of $A$ and last jump of $C$ have heights at least $c ar$ and $c br$. Indeed a renewal line in $A$ strictly below $y$ by more than the bounded editing distance would persist to the end of the original jump. The same reasoning reversed applies above $z$ in $C$. The two exterior ports need no recoding.
+
+Use a common $K=r^\be$, $\kappa_i=\min(k_i,K)$, and $x_i=\kappa_i/K\le 1$ for $i=A,T,C$. Since all three heights are comparable to $r$, this changes the block estimates by bounded factors only. The independent-block argument of \eqref{chain} has at most a fixed logarithmic power loss here. To see this, for two extendible histories of $m$ slots use the ordered test at height $\lfloor (m/(1+\log r)^2)^{1/\be}\rfloor$. If positive, the chance either history fails to reach it is at most $2e\exp(-c(1+\log r)^2)$ by (I), and the ordered test costs $O((1+\log r)^2/m)$ by \eqref{ordered} and the crosscut argument. If bounded use the trivial bound with the same logarithmic loss. At a turn take $C_0(1+\log r)$ consecutive threshold intervals of equal widths comparable to $r/(1+\log r)$ in a small fixed fraction of the disjoint range. Counts are at most $Cr$ by positive integral heights. For $C_0$ sufficiently large, one interval has the two first-reaching indices each increasing by factors at most two. Bin the lower indices dyadically and let $f$ be the smaller bin scale. Use $\lfloor f/100\rfloor$ slots on both sides for the test. If $f<\min(\kappa_i,\kappa_j)/100$, one side must gain at least $cr/(1+\log r)$ by slot $4f$ after those histories. This rapid block costs $C(1+\log r)^\be f/K$ by truncation. Together these charges give at most a logarithmic power times $1/\min(\kappa_i,\kappa_j)$.
+
+The charged blocks are disjoint and miss the prescribed exterior slots. At bounded counts drop the incident tests at bounded cost. Each unconstrained list needing a macroscopic height outside its tested histories pays $\min(1,k_i/K)$, by a free batch or by the rapid block itself as in \eqref{chain}. In the latter case use $f/K\le \min(1,k_i/K) f/\min(\kappa_i,\kappa_j)$. Independently keep a batch for count damping and another for the height atom. The middle list costs $C K x_T^2$. On $A$, if the first jump is macroscopic, at least a sufficiently small fixed fraction of $r$, it pays $C/K$ by the height tail and no further carrier is needed. Otherwise it pays $C a^{-\be}/K$ and the remaining slots must carry a macroscopic height, since the tested histories have small total height. Summing $O(k_A)$ actual counts with damping gives $C x_A(1+x_A a^{-\be})$, and likewise $C x_C(1+x_C b^{-\be})$ at the other end. For bounded counts the same estimates follow by cutting off the exterior slot and using the height tail on the remaining bounded list when required.
+
+Thus apart from logarithmic powers the cost including both turns is bounded by
+\[
+ \frac{1}{K}
+ (1+x_A a^{-\be})(1+x_C b^{-\be})
+ \max(x_A,x_T)\max(x_C,x_T).
+\]
+Write $M=\max(x_A,x_T)$. Use the height atom on a list attaining $M$ to pay for $|H_A-H_T|$, then on $C$ for $|H_C-H_T|$. These two tests cost at most
+$C\min(1,aM^{-1/\be})\min(1,bx_C^{-1/\be})$.
+Fix the other coordinates, count the possible first heights and then the possible $C$ heights for each first choice. This applies also when $T$ is selected. At bounded counts the factors are available up to constants. Now
+\[
+ (1+x_C b^{-\be})\min(1,bx_C^{-1/\be})\le2,\qquad
+ M(1+M a^{-\be})\min(1,aM^{-1/\be})\le2a^{1-\be},
+\]
+by splitting at $b^\be$ and $a^\be$, respectively, and using $\be>1/2$. Summing the logarithmically many bins and using $a\le C u$ proves \eqref{return}. The reversed estimate follows by symmetry.
+
+\paragraph{Ordinary turns.}
+For comparable adjacent scales denoted by $r$, the cost beyond the leaf baselines at a turn is at most $Cr^{-\be}$ times
+\[
+ W^{\theta\be}\ \text{for two good ends},\qquad
+ 1\ \text{for one bad end},\qquad
+ W^{-\theta\be}\ \text{for two bad ends},
+\]
+allowing a further factor $C\Lambda^C$ per leaf. To verify the claim, first fix the birth dyads. Use the ordered test $E$ of \eqref{ordered} at a small constant times the smaller available depth, using $q_i$ for a good end and $f$ for a bad end. At bounded depth the trivial bound suffices. The test stops precede the relevant births or good stops. The first-hit crosscuts from adjacent ports have the required order of both horizontal extrema below the testing height by planar separation. A renewal stop prevents later returns to lower levels. After a test stop, the remaining renewal occurrence sum to birth in a dyad $f$ is at most $C f^\be$, uniformly in the stop. Thus the respective costs for fixed dyads are bounded by
+\[
+ Cq^{-\be},\quad C(f/r)^\be\min(q,f)^{-\be},\quad
+ C r^{-2\be}\max(f,g)^\be,\qquad q\asymp rW^{-\theta}.
+\]
+
+To sum early dyads take $t=\lfloor r(\log N)^{-D_*}\rfloor$ and $T_0=r(\log N)^{-10}$, with $D_*>12$ sufficiently large. If both bad births are $\le T_0$ the maximum bound sums to $Cr^{-\be}\log N\,(T_0/r)^\be$, sufficient since $W\le\log N$. Dyads with lower endpoint at least $t/(2L_2)$ cost $O(\Lambda)$ choices, where $L_2$ is the fixed constant of the paired probe in \eqref{ordered}. The case left over is an early dyad $f<t/(2L_2)$, thus actual birth below $t/L_2$, against a good end or a birth larger than $T_0$. Tag a jump if, from either relevant end, after reaching a small fixed multiple of its scale it returns below $2t$ relative to its birth. By \eqref{return} its mass is at most $Cr_i^{-\be}(\log N)^{-5}$ for suitable $D_*$. Here $\log r_i$ is comparable to $\log N$ with constants depending only on $\e$. For tagged jumps this pays both possible dyad sums directly.
+
+For an untagged early jump use the single designated test $F(t,r',0)$ of \eqref{ordered}, $r'$ its jump-height dyad, or $F_{12}(t_1,t_2,r')$ if designated from both ends. In this use one may shrink $t$ by a fixed factor, and take the early cutoff correspondingly smaller. Every visit below $t$ on the designated side occurs before the disjoint first-hit portion ends, since a later return would tag the jump. The opposite worker test stops before the later birth, if any. Hence the ordered tests apply. They charge $C(r')^{-\be}$ for the one jump, the designated prefixes and both required worker tests, or the single one in the one-ended case. A later worker birth $g$ retains its factor $(g/r)^\be$, as required for a two-bad turn. This proves the three estimates with the asserted costs.
+
+\paragraph{Rough turns and marked leaves.}
+On a marked leaf of scale $r_i$ use $T=cN^\e r_i^d$ with sufficiently small $c>0$. Bounded recoding changes imply that on this long leaf
+\[
+ 1\le \sum_{\text{slots }j}\frac{L_j\wedge T}{T},\qquad
+ \E_p\frac{L\wedge T}{T}\le C T^{-\al}
+   = C' N^{-\al\e}r_i^{-\be}.
+\]
+Bounded exceptional one-row paths can use their exponential length tail instead. Insert the mark in a free middle, a distinct bad jump, a good stopped string or a pre-birth prefix. In the middle the two arbitrary sides cost $Cr_i^{2\be}$ together, so the insertion gains $C N^{-\al\e}$ relative to baseline. The same gain holds on a bad jump, including a shared jump. No marked jump has an assigned ordered giant test. In a prefix or good string, split at the birth dyad $u$ of the marked slot. The mass to that birth is $\le Cu^\be$ before the insertion. After it a remaining birth of dyad $f$ still costs $\le C f^\be$, or completion to a good stop costs at most one. Thus after extraction of the mark gain the inserted end has an additional factor $(u/r_i)^\be$.
+
+At a rough turn take available depth $v_i=u$ if such an insertion is present, $v_i=f$ at an uninserted bad prefix, and $v_i=q_i$ otherwise. Up to powers of $\log N$ the factor on either side is at most $(v_i/r_i)^\be$ since $W\le\log N$. Apply the first-hit bound after \eqref{ordered}, cf.\ \cite[(26)]{mass}, at a small multiple of $\min(v_i,v_j)$, before every counted birth. The price with these factors is bounded up to powers of $\log N$ by
+\[
+ (v_i/r_i)^\be(v_j/r_j)^\be\min(v_i,v_j)^{-\be}
+ \le C\min(r_i,r_j)^{-\be}.
+\]
+Any scale or insertion labels here cost only a fixed power of $\log N$ per rough incident leaf. We include the two free ends similarly without a test.
+
+\paragraph{Simultaneous heights and integrations.}
+Outside $O(B)+O(B\sqrt W)$ unary expansions, the continuing drop is at most the parent scale divided by $\sqrt W$ times a constant, by summing the drops in each monotone band group. The two siblings are then an unmarked pair of comparable scales with height difference at most $Cr_i/\sqrt W+O(1)$, apart from $O(B)$ exceptions. If either leaf is type M, integrating its free middle with the partner and all end variables fixed costs an extra $CW^{-\be/2}$. Indeed for any interval of $w\ge1$ consecutive heights the normalized middle sum is $\le C(w/r_i)^\be$ by the strip bound. The sibling scale is polynomial in $N$, so the bounded offsets are harmless. These integrations on disjoint pairs can be done together, freeing the other middles.
+
+For precision, none of the probes is conditioned on a completed height. First fix the discrete records and lift to products of occurrence, jump and stopped-string measures. On discarding unused incidence and avoidance constraints this is an upper bound because the normalized shapes and the local records recover the original chain. Integrate the free middles as just described. Partition the remaining distinct jumps into individually charged jumps, single designated tests, and paired designated tests. For a designated test all its designated pre-jump prefixes stay inside that test. Its worker prefixes are used only through their test stops and do not contain a designated birth. For all other tests, too, the remaining continuations are summed after the stops using the uniform renewal occurrence bounds, including the marked-slot bounds above. If only one end of a shared jump is designated, its other end supplies just its pre-jump prefix to the other test. Thus all the retained test blocks are disjoint in the product integrals. Integrate those blocks and the individual jumps, then sum all labels. A relative launch at neighboring ports does not depend on absolute translations determined elsewhere. This is the disjoint-block argument of \cite[pp.~51--54]{mass}.
+
+\pending{Order of integration for shared giant jumps and the table of the four cases (supplement \#8). To be inserted here from the final version (v2) of the internal supplement.}
+
+When $k/B$ is sufficiently large, the exceptional leaf count $O(B\sqrt W+B)$ is arbitrarily small compared with $m=2k+1$. If at least $m/10$ leaves have type M, at least $m/40$ disjoint sibling pairs gain $CW^{-\be/2}$. Even the worst ordinary losses $W^{\theta\be m}$ leave a factor $C^k W^{-bk}$. If fewer than $m/10$ leaves have type M, at least $4m/5-1-O(B)$ turns join two Z leaves and at most $m/10$ are good--good. The two-bad estimate gives the same conclusion for a smaller $b>0$. When $k/B$ is bounded, $W$ is bounded as well and the estimates hold by increasing constants. The ordinary and rough baselines multiply to $\mathcal B$ up to $C^k$, so the line-choice bound proves \eqref{wit}.
+
+\paragraph{Conclusion.}
+For $W=\log N$ the bracket in \eqref{wit} is at most $(\log N)^{-b/2}$ for large $N$. For $W=1+k/B$, maximizing the logarithm of its $k$th power over $k$ gives at most $CB\Lambda^{C'}$. This is $o(B\log N)$. A marked witness has $B\asymp p\ge N^a$ and its negative mark exponent absorbs all costs. A spine has $k=D$ and $B=J+1$ and gives stretched-exponential decay directly. A polynomial sum over the possible parameters is harmless. For a violation of the deterministic conclusion outside the thin exception, every trial outcome must contain a witness somewhere, so integration over the trial choices loses no factor.
+
+Finally decompose each vertex subpath at a minimum into two chains of successive last opposite extrema. By the ordered-height estimate in the proof of Lemma~\ref{weak} (use threshold $N^a$, choose $v<a/10$ and take the exterior exponent $\tau<a$), the mass of a chain of at least $N^a$ consecutive nonincreasing spans in one dyad is stretched-exponentially small, even with two exterior pieces. Thus except on such a set, summing the slab-piece length bounds over dyads gives $C N^{2\e+a}(1+s)^d$, which suffices. The fixed-length normalization from Section~\ref{upper} completes the transfer.
+

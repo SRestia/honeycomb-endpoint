@@ -1,0 +1,104 @@
+\section{Proof of the ordered estimates}\label{derive}
+We show that \eqref{ordered} follows from just the strip assertion of \eqref{finiteb}. This is a detailed adaptation of the hairpins and induction in \cite[Section 6]{mass}. A small power loss in these estimates would not suffice in Section~\ref{slow}. All the planar inputs are given in Section~\ref{geometry}.
+
+\paragraph{Two strip estimates.}
+Write $W$ for maximum absolute lateral displacement and $\Phi(v)=(1+v)^{-5/4}$. Bridges of height $h$ with $W\ge M\gg h$ have mass $O(hM^{-5/4})$. Indeed cut out a parallelogram of base length between $M/4$ and $M/3$, averaging over the central half of its bottom ports. These walks are lost by the cut, so by exit comparison we can bound their mass by the new side exits. Reverse from each of $O(h)$ side ports. The targets are beyond a parallel cut at distance $\gtrsim M$, costing $O(M^{-1/4})$ per port. Divide by the number of sources. Consequently at dyadic $b\ge1$
+\[
+ p\{b\le H<2b,\ W\ge lb\}\le C b^{-\be}\Phi(l).
+\]
+Indeed extend on both ends by arbitrary bridges of height in $[b,2b]$. Such a jump has bounded marking multiplicity in the resulting bridge of height at most $6b$, and its width forces output width at least $lb/2$. Divide by the two extension masses $\asymp b^\be$.
+
+Let $b_h(x)$ be the bridge mass to top port $x$. We need
+\[
+ \sup_x b_h(x)\le C (B_h-B_{h+1}).
+\]
+Use the two adjacent added rhombi of \cite[Lemma 4.2]{mass}. Their four centers form a chain $u_0,v_0,u_1,v_1$ above the old top with $u_i$ attached to port $x+i$. The two sloping exits from $u_0,v_1$ have turns $\pi/3,-2\pi/3$ by exterior closure. A path to one of them uses the interface exactly once. With $\lambda=\pi/8$ their contribution to the imaginary exit identity is
+\[
+ \sin\lambda\,(\rho b_h(x)+\rho^3 b_h(x+1))
+ -\sin(2\lambda)\,(\rho^4 b_h(x)+\rho^2 b_h(x+1))
+ =\rho(1-\rho^2)\sin\lambda\,(b_h(x)-b_h(x+1)).
+\]
+Horizontal top exits have zero imaginary part. Subtracting the old identity leaves only new bottom arches, disjoint over $x$ since they use exactly these two interface ports. The sum of their masses is at most $A_{h+1}-A_h$ for strip return masses $A_h$, and $\cos(3\lambda) A_h+B_h=1$. Fix $h,x$ and truncate both strips by the same two distant parallel sloping cuts. The bumped domain need not be convex. The complex identity still holds by cycle reversal with the source on a supporting line. Side exits even with the bump are a subset of the side exits in the convex height-$(h+1)$ parallelogram, of vanishing mass by \eqref{geomescape}. Take this limit before summing over $x$. Summing absolute differences proves the claim since $b_h$ tends to zero at infinity.
+
+\paragraph{Occurrence estimates.}
+A marked renewal occurrence of height at most $v$ costs $O((1+v)^\be)$ in total. The $j$th moment of the number in any interval of length $v$ is $O_j((1+v)^{j\be})$ by first stopping on entrance, ordering marks and summing the nonnegative gaps. If a prefix reaches $t$, cut at its first renewal at or above $t$. This gives a probability law for the stopped part times $\mathcal R$ for the remainder, retaining any height constraint. The expected sum of $\min(1,(H+W)/h)$ over jumps born below $v$ is $O((1+v)^\be h^{-\be})$. Indeed use height dyads $b$, relative width bins $l=0$ for $W<b$ and dyadic $l\ge1$ otherwise, and set
+\[
+ T_h(b,l)=\min(1,(1+l)b/h),\qquad
+ \sum_l b^{-\be}\Phi(l)T_h(b,l)\le C b^{-\be}\min(1,b/h).
+\]
+Then sum over $b$ and use the fresh law at each birth.
+
+\subsection{Separated endpoints}
+Fix $0<\sigma<e/10$ and $D>1$. A worker from the right launch qualifies against its left neighbor if disjoint, confined to $|x|\le Dh$, with endpoint $(x_A,u)$, $eh\le u\le 2h/5$, and the neighbor stays to the left of $Dh$ up to level $u+\sigma h$ and to the left of $x_A-\sigma h$ throughout $[u,u+\sigma h]$. Impose this on all visits, reflecting for the other orientation. Count each worker by $\mathcal R$. Define the following masses of qualifying configurations.
+\begin{itemize}
+\item In $Y$ the neighbor also has law $\mathcal R$ with endpoint height in $[u+2\sigma h,h]$.
+\item In $X_d$ it is $PI$, with $P$ counted by $\mathcal R$ up to height $h/8$, $I$ a fresh jump with $r\le H<2r$, $W\ge dr$.
+\item In $X_{12}$ take both ends of the same $I$ as in \eqref{ordered}, each with this prefix and worker rule at its own $h_i$, with no width restriction and no comparison between different ends.
+\end{itemize}
+We claim
+\begin{equation}\label{hp}
+ Y\lesssim h^\be,\qquad X_d\lesssim h^\be r^{-\be}\Phi(d),\qquad
+ X_{12}\lesssim (h_1h_2)^\be r^{-\be}.
+\end{equation}
+
+\paragraph{Representations.}
+At the worker endpoint use Section~\ref{geometry} to go far right by a shallow arch above $u$ of depth $<\sigma h$ and leftward extent $<\sigma h$. Descend in a narrow channel to a level $z\in[eh/5,eh/3]$. Each leg has mass $\gtrsim h^{-1/4}$. Continue downwards by a bridge of height in $[2r,4r]$ ($r=h$ for $Y$), staying within $D'h$ of this new abscissa through the first renewal at depth at least $z+1$. This costs $\asymp r^\be$ in mass. Indeed the failure probability in an infinite string is $O((D')^{-\be})$ by the charge estimate. The number of renewals in the target interval has mean $\gtrsim r^\be$ and second moment $O(r^{2\be})$, so Cauchy--Schwarz allows this restriction. Fix $D'$ large before choosing the lateral reach of the arch much larger still.
+
+Join the adjacent launches below by a fixed one-band turn. Read upwards from the new bottom end, round the arch, down the worker, around the short turn and up the neighbor. At the upper end append an arbitrary bridge of height in $[2r,4r]$, or use the second reflected construction in the paired case. The two end constructions protrude inwards by at most $(2/5+\sigma)h_i$ so are disjoint. The clearance conditions ensure simplicity. Thus the integral of the representation count against strict bridge mass is at least $cX_d r^{2\be}h^{1/2}$, including the $\asymp h$ choices for $z$. Use $Y$ or $X_{12}$ instead in the other cases, replacing $h^{1/2}$ by $(h_1h_2)^{1/2}$ in the latter. The supporting mass is $O(r^\be)$ by height summation, with a further $\Phi(d)$ for $X_d$ by the width estimate. Bounded test scales can be treated directly by the occurrence estimates, reducing to one end when just one scale is bounded.
+
+\paragraph{Pairs of representations.}
+For $X_d$ bin the absolute short-turn level $\tau$ into cells of width $r/50$. There are boundedly many, so we can estimate the second moment by same-cell pairs. For $|\Delta|=|\tau_2-\tau_1|\le Ah$ with $A$ large fixed subdivide into cells of size $ceh$ for small $c$. Each has $O_e(A)$ neighbors. Using $2xy\le x^2+y^2$ it suffices to count within the same fine cell. A common line lies above both $\tau+z$ levels and below both worker tips. The minimum after its first hit locates the same short turn in both representations. Its bordering visits agree, and the jump start agrees since another such cut would be an interior renewal of the first jump. Keep the input with smaller $u$. Between the two tip levels there are two bridge gaps since each level has just two crossings on the pre-turn path. They cost $\sum_{j\le Ch} B_j^2\lesssim h^{1/2}$. The higher arch and the rise from the higher $z$ to the lower tip cost $O(h^{-1/2})$ together by escape and strip mass. The $z$ choices including the intervening bridge cost $O(h\sum_{j\le Ch}B_j)=O(h^{1+\be})$. They are first visits on the initial rise. This counts ties with $B_0=1$. The nearby contribution is at most
+\[
+ C_A r^{2\be}X_d h^{7/4}.
+\]
+For $Y$ use only this estimate with $r=h$. Keep the lower tip and the lower obstacle endpoint even from different representations. Shortening preserves the qualification since each obstacle endpoint exceeds its own tip by at least $2\sigma h$. The extra bridge gap costs $O(h^\be)$. Cauchy--Schwarz with the first moment and support bounds proves the $Y$ claim.
+
+Now suppose $Ah<\Delta<r/50$. The first visit to $\tau_2+z_2$ is inside the first jump, since the earlier hairpin stays below this level and the first jump ends above it. The subbridge from the first jump start to this visit has no renewal below $\tau_2-O(1)$ since the second representation stays above that height afterwards. Its first irreducible is therefore of height $\Delta+O(h)$, followed by a bridge remainder of height $O(h)$. The new irreducible preserves all earlier near-end tests. Keep this reduced first input and the full second input, each with its arch and descent to $z$, retaining only the outermost continuations. The original first jump end is its first renewal after the marked start on the remaining ascending string, since its upper continuation is strict. Relative shapes fix translations on attachment at ports and fix the offset $\Delta$. Thus this part costs at most
+\[
+ C r^{2\be} X_d h^{1+\be}\sum_{Ah/C\le j<r} X_0(h,j)
+\]
+over dyads $j$. Cauchy--Schwarz for $d=0$ and the inductive bounds $X_0(h,j)\le K h^\be j^{-\be}$ give $X_0(h,r)\le h^\be r^{-\be}(C_A+C K A^{-\be})$. Choose $A$, then $K$, to close induction. For general $d$ use the resulting bound on the smaller scales and keep $\Phi(d)$ from the support.
+
+For the paired input bin at both ends. Color fine cells periodically with a fixed number of colors so that matching colors are in one cell or more than $100h_i$ apart. By Cauchy--Schwarz only matching colors need be counted. A local side has the same turn and jump junction as above since the far construction cannot affect crossings in the first $h_i/8$ levels. At a distant side retain the reduced outer input, bridge remainder, and inner connector as just described.
+
+Between the inner junctions is one irreducible. In the nested case it is an original jump. For crossed jumps $[a_1,b_1],[a_2,b_2]$ in path order $a_1,a_2,b_1,b_2$, the central path $[a_2,b_1]$ is strict by the lower wall of the second and upper wall of the first. Its lower half has no seam by extension to $b_2$ and its upper half by extension back to $a_1$. Indeed the omitted portions are confined near their respective ends by the other representation, with turn offsets $<r/50$ and $100h_i<r/50$ on distant sides. The central height lies in $[r/2,2r)$, and can drop below $r$ only with both sides distant. Qualification is inherited by restriction. In inward order a distant side consists of the outer exterior, its connector, reversed worker, short turn, prefix, reduced jump, bridge remainder, inner connector, reversed inner worker, short turn and inner prefix. Hence the four junctions are all recorded, and the two original jumps are recovered as subpaths with a finite assignment of labels. No additional marks are needed. Each distant side costs
+$O(h_i^{1+\be}\sum_{j\gtrsim h_i} X_0(h_i,j))=O(h_i^{7/4})$
+beyond the central input and exterior, as does a local side. The central jump is counted once. Consequently for $V_r=r^\be X_{12}/(h_1 h_2)^\be$, Cauchy--Schwarz gives $V_r^2\le C(V_r+2^\be V_{r/2})$, omitting an inadmissible last scale. This proves \eqref{hp}.
+
+\subsection{Selection without conditioning on future order}
+Stop a worker at the first renewal at or above $s$ with $s/h$ small fixed. Call its history regular if the sum of $H+W$ through that renewal is less than $h/16$. Given any such history and any fixed opposite string, except on a set of conditional probability $\le\delta$, continued order $E(h)$ supplies $\gtrsim h^\be$ qualifying worker occurrences for suitable fixed parameters. This failure probability is taken before imposing continued order.
+
+Indeed the next $\lceil c h^\be\rceil$ jumps remain within $h/4$ additional height with probability $\ge 1-O(c)$ by the charge bound. Remove renewals less than $eh$ from the stop, with expected loss $O((1+eh)^\be)$. No interval of length $2\theta h$ contains more than a small prescribed fraction of these candidates except with probability $O_{c,j}(\theta^{j\be-1})$, by the moment bound on adjacent bins with $j\be>1$. The entire worker through the stop at $h$ stays within $Dh$ except with probability $O(D^{-\be})$.
+
+For the right worker let $R(u)$ be the rightmost opposite abscissa at levels in $[u,u+\sigma h]$. From the stop, the expected number of candidate renewals within $2e'h$ laterally of this function is at most
+\[
+ C(1+e'h)\sum_{j\ge eh}\sup_x b_j(x)\lesssim_e (e'+h^{-1})h^\be.
+\]
+Also discard candidates moving by more than $e'h$ through their next renewal strictly above $u+\sigma h$, at expected cost $O(h^\be ((1+\sigma h)/(e'h))^\be)$ by restarting. At a retained candidate order gives $R(u)\le x_A+e'h$, since the worker visits this slab only in the controlled part. Hence $R(u)<x_A-2e'h$. Choose $c,e,\theta$ small, $D$ large, $e'$ small and finally $\sigma$ sufficiently small, in this order. Markov's inequality gives the assertion. For two regular histories freeze the opposite future in each estimate and use a union bound. Bin nonconcentration leaves $\gtrsim h^{2\be}$ cross-pairs separated by $2\sigma h$ with the lower endpoint qualifying against the higher one.
+
+\subsection{Closing the induction}
+In the middle line of \eqref{ordered} impose $W(I)\ge dr$ and denote the result by $F(h,r,d)$, using $L$ for the divisor in $D(h,I)$ locally in this proof. Use majorants $K_1 h^{-\be}$ and $K_2 r^{-\be}\Phi(d)$ for $\Prob(E(h))$ and $F$ by simultaneous induction on $h$. The marked jump in $F$ is unique. Take trivial tests at height zero.
+
+For $F$ stop the worker at $s=h/L$. If irregular, charge $16\min(1,(H+W)/h)$ summed over its jumps born below $s$. Take dyads $f,g$ of one plus the marked and charged birth heights respectively, both $\le C(1+s)$, and bins $b,l$ of the charged jump. Divide costs by $r^{-\be}\Phi(d)$.
+\begin{itemize}
+\item For $f<g/(16L)$ use $F(\lfloor g/2\rfloor,r,d)$, with no further sum over $f$. The worker stops for this test no later than the charged birth. Remaining charges in this bin cost $O(g^\be h^{-\be})$ by restart. The sum costs $O(K_2L^{-\be})$ for large $h$.
+\item For $g<\min(f,b)/(16L)$ exchange roles and retain $F(\lfloor\min(f,b)/2\rfloor,b,l)$, now including the charged jump. After the test count the other birth at cost $O(f^\be)$ then its fresh jump. The sum of $K_2 f^\be b^{-\be}\Phi(l) T_h(b,l)$ is $O(K_2L^{-\be})$.
+\item Otherwise use $E(\lfloor\min(f,g)/2\rfloor)$. Both births are at or after the test stops. The remaining factor including both counts is $O(K_1\max(f,g)^\be)$ before the charged jump. For each larger dyad there are $O(\log(2L)+\log^+((1+s)/b))$ partners by the two opposite inequalities. Geometric summation with $b^{-\be}\Phi(l)T_h(b,l)$ gives $O(K_1 L^{-\be}\log(2L))$, since the extra logarithm on $b<1+s$ contributes $O((1+s)/h)$ after both sums.
+\end{itemize}
+
+For regular histories retain $F(\lfloor s/2\rfloor,r,d)$ when the marked birth is before $s/(4L)$, otherwise $E(\lfloor s/(8L)\rfloor)$ with a subsequent birth sum $O(s^\be)$ and fresh jump. This envelope is measurable given the full obstacle and the stopped worker history. Failure of selection therefore costs at most $\delta C_L(K_1+K_2)$ after normalization. On success count occurrences and integrate unused futures out. The total before normalization is bounded by $C X_d/h^\be$.
+
+For $E(h)$ stop both at $s'=h/L'$ with $L'>4L/\kappa$. A jump with $b\ge\kappa h$ in these histories gives $F(\lfloor\kappa h\rfloor,b,0)$, costing $O(K_2\kappa^{-\be})$ after dividing by $h^{-\be}$ and summing. For smaller charged jumps use $F(b,b,l)$ if born before $b/L$, otherwise a smaller $E$ at half the birth dyad, followed by a renewal count of that dyad. This costs at most
+\[
+ C h^\be \sum_{b<\kappa h,l}
+ [K_2+K_1(1+\log^+(s'L/b))] b^{-\be}\Phi(l)T_h(b,l)
+ \le C(K_1+K_2)\kappa^{1-\be}.
+\]
+For regular histories keep $E(\lfloor s'\rfloor)$, so failure costs $C\delta K_1(L')^\be$. Success costs $C Y/h^{2\be}$ before normalization by counting separated pairs. Choose $\kappa$ small, $K_1/K_2$ large compared to $\kappa^{-\be}$, $L$ large, then $L'$ large. Finally make $\delta$ small. All terms proportional to the majorants sum to less than half their respective targets. Increase both majorants together to cover the success constants from \eqref{hp} and the finitely many small test heights, using the width bound uniformly in $r,d$.
+
+For the last line of \eqref{ordered} use $L_2\ge L$ and induct on $h_1+h_2$ with target $K_3 r^{-\be}$. At either irregular worker repeat the three cases for $F$ with $L_2$. In the first, keep the smaller paired test including the opposite side and charge $K_3$ once. In the other two, the smaller test leaves the original jump unused, so integrate that jump with its opposite test using just $K_2 r^{-\be}$. Thus after normalization the irregular terms cost at most
+\[
+ C L_2^{-\be}[K_3+(K_2^2+K_1K_2)\log(2L_2)].
+\]
+For the regular envelope, two early births require a smaller paired test, one early birth requires a smaller $F$ and an $E$ with birth count, and two later births require two $E$ tests with birth counts and one fresh jump. The total normalized cost of failure is $\le C_{L_2}\delta(K_3+K_1K_2+K_1^2)$ by a union bound. Success costs $C X_{12}/(h_1h_2)^\be$ before normalization. Choose $L_2$ large, $\delta$ small and $K_3$ large. A bounded test height can always be dropped at constant cost, leaving a single $F$. This proves \eqref{ordered}, since increasing the single-test divisor to $L_2$ only decreases its integral.
+

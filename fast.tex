@@ -1,0 +1,65 @@
+\section{The upper diameter bound using (I) and (II) only}\label{upper}
+
+For completeness we derive an upper bound on the diameter from the first two inputs. The argument follows \cite[Propositions 5.12 and 5.13]{renewal}. We average a separate cut level at every interior subdivision, and take the subdivision scale larger than the typical diameter so that every piece is short on that scale.
+
+\paragraph{Chains.}
+We recall precisely the extensions of Lemma~\ref{blocks} we use. Consider a chain of $b$ bridges with some consecutive turns tested. Require disjointness from each tested join only up to first hitting one quarter of the smaller original span. Write $R_i,k_i,K_i,\kappa_i$ as before, and allow constant factors in the dyadic ranges. With scales and count bins fixed, but neither total length nor total height specified, mass is at most
+\begin{equation}\label{chain}
+ (C_\xi N^\xi)^b\prod_i(\kappa_i^2/K_i)
+ \prod_{ij\ {\rm tested}}\frac1{\min(\kappa_i,\kappa_j)}
+\end{equation}
+for any $\xi>0$. Here all lengths and heights are bounded by $C N$. Indeed the prefix proof is local to the tested turns, with at most two disjoint ends on each list. Thresholds may be lowered by any fixed factor, so the common first-hit line can be taken inside the disjoint portions. There are at most $b$ turns, and all scale choices with $O(\log N)$ options per node can also be included by reducing $\xi$ in that proof. More explicitly, first fix the dyads, apply the bound, then sum using the largest bound times the number of dyad choices.
+
+\pending{Complete proof of the chain estimate \eqref{chain} (supplement \#10), extending Lemma~\ref{blocks} node by node from (I), (II) and Lemma~\ref{atom}. To be inserted here from the final version (v2) of the internal supplement.}
+
+
+At each node we may use a reserved block for one of the following refinements.
+\begin{itemize}
+\item Given the remaining coordinates, each vector of specified heights on the selected nodes costs at most $\prod_i C\kappa_i^{-4/3}$ over those nodes by one-dimensional Fourier inversion in height. For a set of possible vectors multiply by their number.
+\item Requiring length at most $C N$ costs at most $C'\exp(-c k_i N^{-\al})$ at that node by (I) on the unused block.
+\end{itemize}
+The second refinement uses the length cap otherwise discarded in deriving \eqref{chain}. At bounded counts both factors are available at constant cost.
+
+A segment confined between its endpoint heights will be called a slab piece. The local conversion of \cite[Lemma 5.9]{renewal} works along arbitrarily many such pieces. At a large turn use the neighboring port construction above, looking for $P_{10}$ only in the two incident pieces. If present it is internal there because both other endpoints are far from the turn. Later modifications at their far ends do not affect the first quarter of the smaller span. At an untested end convert it separately as for a free endpoint, retaining an existing port when present. A bottom $R$ trims to the port immediately above and a top $P$ to the port immediately below. When these trims coincide, the piece joining them is a single bond. One-row zigzags also have bounded choices per length and summable critical mass. Bounded-span pieces may have their incident turns untested at constant cost by this conversion and the bounded mass of bounded-height bridges by (I). Each operation changes the number of vertices by $O(1)$ and has boundedly many inverse choices per piece once anchored.
+
+
+\begin{lemma}\label{weak}
+For each $\tau>0$, the mass of plane walks of at most $N$ vertices up to translation is at most $C_\tau \exp(N^\tau)$.
+\end{lemma}
+\begin{proof}
+Split at a global minimum and read each half outward, cutting at the last maximum, then the last minimum of the remaining segment, and so on. Each piece is a slab piece. Spans decrease, strictly after a possible first tie, as no edge is horizontal and the extreme just used does not recur. Thus in a bin of original spans $[R,2R)$ there are $b\le C R$ pieces, in decreasing order. The bounded bottom bins have boundedly many pieces. Test turns only within a bin. Up to factors $C^b$ take $K=R^\be$ and $x_i=\min(1,k_i/K)$. The product in \eqref{chain} apart from the slack becomes
+\[
+ K x_1 x_b \prod_{i<b}\max(x_i,x_{i+1}).
+\]
+Take $0<\tau<1$ and $v=\tau/100$. If $b\le N^{\tau/2}$ a crude bound $\exp(C N^{\tau/2}\log N)$ suffices. Otherwise, if fewer than $b/4$ labels exceed $N^{-v}$, at least $b/2-1$ factors in this product are at most $N^{-v}$.
+
+
+In the other case take $d\ge b/4$ such large labels. Their reserved groups give a joint atom bound $(C N^{4v/3}/R)^d$. The selected original spans form a nonincreasing vector of $d$ entries on $O(R)$ available levels. The bounded offsets between those spans and recoded heights allow at most $C^d\binom{C R+d}{d}$ possible height vectors, so their cost is at most $(C' N^{4v/3}/d)^d$. In both cases the saving absorbs all factors $(C_\xi N^\xi)^b$ for sufficiently small fixed $\xi$, including bin choices per piece. Multiplying over two halves and $O(\log N)$ bins, and summing their sizes, gives the result since $N^{\tau/2}\log^2 N=o(N^\tau)$.
+\end{proof}
+
+\begin{lemma}\label{fast}
+For $0<\gamma<1/4$ the critical mass of plane walks of $N$ vertices and diameter at least $N^{3/4+\gamma}$ is at most $C_\gamma \exp(-N^{\gamma/3})$.
+\end{lemma}
+\begin{proof}
+One of the three normals has span at least $c N^{3/4+\gamma}$. Split at the global minimum and maximum and convert the central portion to a strict bridge as above. The exterior portions may be summed without any avoidance requirements at cost $C_\tau\exp(2N^\tau)$ by Lemma~\ref{weak}, with $\tau<\gamma/3$. Thus consider a bridge of height at least $c' N^{3/4+\gamma}$ and at most $2N$ vertices.
+
+
+Put $h=\lfloor N^{3/4+\gamma/2}\rfloor$. Follow the running maximum until the first drop of at least $h$, then follow the running minimum from the trigger until a rise of at least $h$, and alternate. At each trigger place a turn at the last corresponding extremum before the trigger. This gives alternating slab pieces called runs, each of span at least $h$. Indeed between a selected maximum and its trigger the drop stays below $h$ until the final step, so the minimum on that part occurs at the trigger. The analogous observation applies at a minimum. Since the terminal port is the global maximum, the final run is upward. Within an upward run every drop is at most $h+O(1)$, and the reflected statement holds on downward runs.
+
+Independently in each run of span $D$, place interior cuts at distances $10jh$ from its start for positive integers $j$ satisfying $10jh\le D-5h$, each shifted independently to a uniformly chosen row boundary within $h$ of this location. A singly crossed cut is split at the port. For a repeated crossing of an upward cut take the maximum before the last crossing and then the minimum between that maximum and the run end. Break at both pivots. They straddle the cut and the intervening descending slab piece, called a repair, has span at most $h+O(1)$. The part after the minimum never dips below it and the part before the maximum stays below that maximum. The minimum occurs before the last crossing as later heights are above the cut. Reflect for downward cuts. These operations are ordered and noninterfering: after reaching a higher cut one cannot return to the lower cut's neighborhood by the drop bound. All resulting pieces other than repairs, called primary pieces, have spans comparable to $h$.
+
+
+If there are $P$ primaries then $cN^{\gamma/2}\le P\le C N/h$ and at most $P-1$ repairs. Insert a formal repair of unit mass at a single crossing. For a repair let $a$ be the dyadic scale of one plus its original span, taking $a=1$ for a formal repair. For fixed pieces and local data every such cut has at most $Ca$ possible original levels because it must lie within the repair range (within a bounded offset for a formal repair). The independent level choices thus supply a factor $Ca/h$ per cut. More precisely, a recovered input determines the number and windows of cuts in each run, and the sum of their admissible probabilities is bounded by that product. The number of patterns of run changes, single and multiple crossings and local data is at most $C^P$ since each pattern is recorded in traversal order. There is no additional factor for the locations of the pivots or nominal cut levels.
+
+Use \eqref{chain} with the short-length refinement at every actual node. Put $K=h^\be$ and use height scales $K_i=K$ on primaries and $K_i=a^\be$ on repairs, changing the estimate by at most $C^P$. A formal repair has $K_i=\kappa_i=1$ and its two turn factors equal one. Write $x_i=\kappa_i/K$ on every node, including repairs. Suppressing constants from comparability (or capping scales at $K$), every $x_i\le1$. The product of node and turn costs in \eqref{chain} becomes
+\[
+ K x_1 x_{\rm last}\prod_{i\sim j}\max(x_i,x_j)
+ \prod_{\rm repairs}(h/a)^\be
+\]
+up to $C^P$, where $i\sim j$ means successive nodes. Indeed $\kappa_i\kappa_j/\min(\kappa_i,\kappa_j)=\max(\kappa_i,\kappa_j)$. The probabilities $Ca/h$ absorb all repair losses since $\be<1$.
+
+
+Set $v=\be\gamma/4$. Each node with $x_i\ge N^{-v}$ has $k_i\ge c K N^{-v}$ and contributes at most $C\exp(-c N^v)$ from its unused length block, since $K\asymp N^{\al+2v}$. A formal or bounded-count node cannot have this label. If there are at least $P/4$ large labels this suffices. Otherwise at least $P/2-1$ consecutive pairs have both labels small, contributing at most $N^{-v}$ per pair. Choosing $\xi$ sufficiently small absorbs all losses, including $C^P$ and the at most $2P$ scale and count bin choices charged in \eqref{chain}. The sum for fixed $P$ is at most $\exp(-c P\log N)$ for large $N$. Summing over $P$ and paying for the two exterior portions proves the lemma.
+\end{proof}
+
+In particular the same upper tail holds up to polynomial factors under the uniform law. Indeed \eqref{den} with the two one-vertex terminal ends gives $Z_N\ge cN^{-7/16}$.
