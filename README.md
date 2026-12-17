@@ -10,7 +10,7 @@ as $n\to\infty$ through **all** positive integers (Theorem A), and hence $\mathb
 
 Previously the endpoint lower bound was known only along a set of lengths of natural density one ([OpenAI, *Renewal and changes of law for critical honeycomb walks*, Theorem 8.2](https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/preprints/Renewal-and-changes-of-law-for-critical-honeycomb-walks-September-26-2026/main.pdf)). This paper completes the last step in removing the density-one restriction.
 
-[Zenodo (DOI: PENDING)](#how-to-cite) · [Paper (PDF)](endpoint.pdf) · [LaTeX](endpoint.tex) · [Verification record](verification/README.md) · [Review map of the conditional manuscript](REVIEW.md) · [Replay log](checks/REPLAY.txt)
+[Zenodo (DOI 10.5281/zenodo.25332946)](https://doi.org/10.5281/zenodo.25332946) · [Paper (PDF)](endpoint.pdf) · [LaTeX](endpoint.tex) · [Verification record](verification/README.md) · [Review map of the conditional manuscript](REVIEW.md) · [Replay log](checks/REPLAY.txt)
 
 ## Dependence on F
 
@@ -49,7 +49,7 @@ The irreducible-bridge decomposition, turn geometry, multi-turn block estimates 
 
 ## How to cite
 
-Shuo Zhang, *Endpoint concentration at every length for honeycomb walks*, preprint, Zenodo, 2026. DOI: PENDING.
+Shuo Zhang, *Endpoint concentration at every length for honeycomb walks*, preprint, version 1.0, Zenodo, 2026. [doi:10.5281/zenodo.25332946](https://doi.org/10.5281/zenodo.25332946).
 
 ## Reproduction
 
